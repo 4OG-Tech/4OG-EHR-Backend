@@ -1,0 +1,1131 @@
+package com.health.chatbot.service;
+
+/*
+DISABLED - FreshdeskService replaced with EmailService for 75Health
+This entire service has been commented out and replaced with email notifications.
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.ResourceAccessException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
+import org.springframework.beans.factory.annotation.Autowired;
+
+/**
+ * Service for integrating with Freshdesk CRM API
+ * Handles contact creation and management
+ */
+@Slf4j
+@Service
+public class FreshdeskService {
+    
+    @Value("${freshdesk.domain:}")
+    private String freshdeskDomain;
+    
+    @Value("${freshdesk.api.key:}")
+    private String apiKey;
+    
+    @Value("${freshdesk.enabled:false}")
+    private boolean freshdeskEnabled;
+    
+    private final RestTemplate restTemplate;
+    private final ObjectMapper objectMapper;
+    
+    @Autowired
+    private CompanyConfigService companyConfigService;
+    
+    public FreshdeskService(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+        this.objectMapper = new ObjectMapper();
+    }
+    
+    /**
+     * Create a contact in Freshsales CRM
+     * @param name Contact name
+     * @param email Contact email
+     * @return Map containing success status and contact details
+     */
+    public Map<String, Object> createContact(String name, String email) {
+        return createContact(name, email, null);
+    }
+    
+    /**
+     * Create a contact in Freshsales CRM with environment-based tagging
+     * @param name Contact name
+     * @param email Contact email
+     * @param environmentTag Environment tag (test, local, chatbot) - can be null
+     * @return Map containing success status and contact details
+     */
+    public Map<String, Object> createContact(String name, String email, String environmentTag) {
+        Map<String, Object> result = new HashMap<>();
+        
+        if (!freshdeskEnabled) {
+            log.warn("Freshsales integration is disabled");
+            result.put("success", false);
+            result.put("message", "Freshsales integration is disabled");
+            return result;
+        }
+        
+        if (freshdeskDomain.isEmpty() || apiKey.isEmpty()) {
+            log.error("Freshsales configuration is incomplete. Domain: {}, API Key: {}", 
+                     freshdeskDomain.isEmpty() ? "missing" : "present", 
+                     apiKey.isEmpty() ? "missing" : "present");
+            result.put("success", false);
+            result.put("message", "Freshsales configuration is incomplete");
+            return result;
+        }
+        
+        try {
+            log.info("Creating new contact in Freshsales CRM - Name: {}, Email: {}", name, email);
+            
+            // Create new contact using Freshsales CRM API
+            String url = String.format("https://%s.myfreshworks.com/crm/sales/api/contacts", freshdeskDomain);
+            
+            // Prepare request body for Freshsales CRM  
+            Map<String, Object> contactData = new HashMap<>();
+            contactData.put("first_name", name);
+            contactData.put("email", email);
+            
+            // Build description with environment context
+            String description = "Contact created from " + companyConfigService.getChatbotName();
+            if (environmentTag != null && !environmentTag.trim().isEmpty()) {
+                description += " (Environment: " + environmentTag + ")";
+            }
+            contactData.put("description", description);
+            
+            // Add tags based on environment
+            List<String> tags = new ArrayList<>();
+            if (environmentTag != null && !environmentTag.trim().isEmpty()) {
+                // Two tags: environment + source
+                tags.add(environmentTag); // Add environment tag (local, test, or prod)
+                tags.add("chatbot"); // Add source tag
+                log.info("Adding environment + source tags to contact: {}", tags);
+            } else {
+                // Single tag: source only (for unknown URLs)
+                tags.add("chatbot"); // Add source tag only
+                log.info("Adding source tag only to contact: {}", tags);
+            }
+            contactData.put("tags", tags);
+            
+            // Wrap in contact object for Freshsales API
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("contact", contactData);
+            
+            log.info("Making API call to: {}", url);
+            
+            // Prepare headers
+            HttpHeaders headers = createAuthHeaders();
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            // Make API call
+            ResponseEntity<String> response = restTemplate.exchange(
+                url, HttpMethod.POST, request, String.class
+            );
+            
+            // If we get a 2xx response, consider it successful
+            if (response.getStatusCode().is2xxSuccessful()) {
+                log.info("✅ Contact created successfully in Freshsales CRM");
+                log.info("Response status: {}", response.getStatusCode());
+                
+                // Try to extract contact ID from response, but don't fail if we can't
+                String contactId = "created";
+                try {
+                    JsonNode responseJson = objectMapper.readTree(response.getBody());
+                    JsonNode contactNode = responseJson.get("contact");
+                    if (contactNode != null && contactNode.get("id") != null) {
+                        contactId = contactNode.get("id").asText();
+                        log.info("Extracted contact ID: {}", contactId);
+                    }
+                } catch (Exception e) {
+                    log.debug("Could not extract contact ID from response, but contact was created successfully");
+                }
+                
+                result.put("success", true);
+                result.put("message", "Contact created successfully in Freshsales CRM");
+                result.put("contactId", contactId);
+            } else {
+                log.error("❌ Failed to create contact. Status: {}", response.getStatusCode());
+                result.put("success", false);
+                result.put("message", "Failed to create contact: " + response.getStatusCode());
+            }
+            
+        } catch (HttpClientErrorException e) {
+            log.error("HTTP error while creating contact: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            
+            // Handle 400 Bad Request as potential duplicate contact
+            if (e.getStatusCode().value() == 400) {
+                log.warn("🔍 400 Bad Request indicates duplicate contact for email: {}", email);
+                
+                // Try to extract contact ID from error response if available
+                String responseBody = e.getResponseBodyAsString();
+                String contactId = extractContactIdFromErrorResponse(responseBody);
+                
+                if (contactId != null) {
+                    log.info("✅ Extracted contact ID from error response: {}", contactId);
+                    result.put("success", true);
+                    result.put("message", "Contact already exists (extracted from error response)");
+                    result.put("contactId", contactId);
+                    result.put("action", "duplicate_extracted");
+                } else {
+                    log.info("⚠️ No contact ID found in error response, using placeholder");
+                    result.put("success", true); // Treat as success since contact likely exists
+                    result.put("message", "Contact exists (400 indicates duplicate)");
+                    result.put("contactId", "existing_" + email.hashCode()); // Generate consistent placeholder ID
+                    result.put("action", "duplicate_assumed");
+                }
+            } else {
+                result.put("success", false);
+                result.put("message", "HTTP error: " + e.getStatusCode());
+            }
+        } catch (ResourceAccessException e) {
+            log.error("Network error while connecting to Freshsales: {}", e.getMessage());
+            result.put("success", false);
+            result.put("message", "Network error connecting to Freshsales");
+        } catch (Exception e) {
+            log.error("Unexpected error while creating contact", e);
+            result.put("success", false);
+            result.put("message", "Unexpected error: " + e.getMessage());
+        }
+        
+        return result;
+    }
+    
+    
+    /**
+     * Create HTTP headers with authentication
+     * @return HttpHeaders with token auth for Freshsales
+     */
+    private HttpHeaders createAuthHeaders() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        
+        // Freshsales CRM uses Token-based authentication
+        headers.set("Authorization", "Token token=" + apiKey);
+        
+        return headers;
+    }
+    
+    /**
+     * Check if Freshdesk integration is properly configured
+     * @return true if configured, false otherwise
+     */
+    public boolean isConfigured() {
+        return freshdeskEnabled && !freshdeskDomain.isEmpty() && !apiKey.isEmpty();
+    }
+    
+    /**
+     * Add a note to an existing contact in Freshsales CRM using stored contact ID
+     * @param contactId The CRM contact ID to add note to
+     * @param noteContent The note content to add
+     * @return Map containing success status and note details
+     */
+    public Map<String, Object> addContactNoteById(String contactId, String noteContent) {
+        Map<String, Object> result = new HashMap<>();
+        
+        if (!freshdeskEnabled) {
+            log.warn("Freshsales integration is disabled");
+            result.put("success", false);
+            result.put("message", "Freshsales integration is disabled");
+            return result;
+        }
+        
+        if (freshdeskDomain.isEmpty() || apiKey.isEmpty()) {
+            log.error("Freshsales configuration is incomplete");
+            result.put("success", false);
+            result.put("message", "Freshsales configuration is incomplete");
+            return result;
+        }
+        
+        try {
+            log.info("Adding note to existing contact with ID: {}", contactId);
+            
+            if (contactId == null || contactId.trim().isEmpty()) {
+                result.put("success", false);
+                result.put("message", "Contact ID is required for adding notes");
+                return result;
+            }
+            
+            // Create note for the contact using Freshsales CRM API
+            String url = String.format("https://%s.myfreshworks.com/crm/sales/api/notes", freshdeskDomain);
+            
+            // Prepare request body for Freshsales note
+            Map<String, Object> noteData = new HashMap<>();
+            noteData.put("description", noteContent);
+            noteData.put("targetable_type", "Contact");
+            noteData.put("targetable_id", Long.parseLong(contactId));
+            
+            // Wrap in note object for Freshsales API
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("note", noteData);
+            
+            log.info("Creating note via API call to: {}", url);
+            log.info("📝 CRM NOTE API REQUEST BODY: {}", requestBody);
+            
+            // Prepare headers
+            HttpHeaders headers = createAuthHeaders();
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            // Make API call
+            ResponseEntity<String> response = restTemplate.exchange(
+                url, HttpMethod.POST, request, String.class
+            );
+            
+            // If we get a 2xx response, consider it successful
+            if (response.getStatusCode().is2xxSuccessful()) {
+                log.info("✅ Note added successfully to contact in Freshsales CRM");
+                log.info("Response status: {}", response.getStatusCode());
+                log.info("📝 CRM NOTE API RESPONSE BODY: {}", response.getBody());
+                
+                // Try to extract note ID from response
+                String noteId = "created";
+                try {
+                    JsonNode responseJson = objectMapper.readTree(response.getBody());
+                    JsonNode noteNode = responseJson.get("note");
+                    if (noteNode != null && noteNode.get("id") != null) {
+                        noteId = noteNode.get("id").asText();
+                        log.info("Extracted note ID: {}", noteId);
+                    }
+                } catch (Exception e) {
+                    log.debug("Could not extract note ID from response, but note was created successfully");
+                }
+                
+                result.put("success", true);
+                result.put("message", "Note added successfully to contact in Freshsales CRM");
+                result.put("noteId", noteId);
+                result.put("contactId", contactId);
+            } else {
+                log.error("❌ Failed to add note. Status: {}", response.getStatusCode());
+                result.put("success", false);
+                result.put("message", "Failed to add note: " + response.getStatusCode());
+            }
+            
+        } catch (HttpClientErrorException e) {
+            log.error("HTTP error while adding note: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            result.put("success", false);
+            result.put("message", "HTTP error: " + e.getStatusCode());
+        } catch (ResourceAccessException e) {
+            log.error("Network error while connecting to Freshsales: {}", e.getMessage());
+            result.put("success", false);
+            result.put("message", "Network error connecting to Freshsales");
+        } catch (Exception e) {
+            log.error("Unexpected error while adding note", e);
+            result.put("success", false);
+            result.put("message", "Unexpected error: " + e.getMessage());
+        }
+        
+        return result;
+    }
+    
+    /**
+     * Find a contact by email address in Freshsales CRM
+     * Tries multiple API approaches to find existing contacts
+     * @param email The email address to search for
+     * @return Map containing success status and contact details
+     */
+    public Map<String, Object> findContactByEmail(String email) {
+        Map<String, Object> result = new HashMap<>();
+        
+        if (!freshdeskEnabled) {
+            result.put("success", false);
+            result.put("message", "Freshdesk integration is disabled");
+            return result;
+        }
+        
+        if (freshdeskDomain.isEmpty() || apiKey.isEmpty()) {
+            result.put("success", false);
+            result.put("message", "Freshdesk configuration is incomplete");
+            return result;
+        }
+        
+        log.info("Searching for contact with email: {} using multiple API approaches", email);
+        
+        try {
+            // Use the filtered_search API endpoint (correct approach for Freshsales)
+            String url = String.format("https://%s.myfreshworks.com/crm/sales/api/filtered_search/contact", freshdeskDomain);
+            log.info("Trying filtered_search endpoint: {}", url);
+            
+            // Create request body with filter_rule for email search
+            Map<String, Object> filterRule = new HashMap<>();
+            filterRule.put("attribute", "contact_email.email");
+            filterRule.put("operator", "is_in");
+            filterRule.put("value", email);
+            
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("filter_rule", java.util.Arrays.asList(filterRule));
+            
+            log.debug("Filtered search request body: {}", requestBody);
+            
+            HttpHeaders headers = createAuthHeaders();
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.POST, request, String.class);
+            
+            if (response.getStatusCode().is2xxSuccessful()) {
+                log.info("✅ Successfully accessed filtered_search endpoint");
+                log.debug("Filtered search response: {}", response.getBody());
+                
+                // Parse filtered search response
+                JsonNode responseJson = objectMapper.readTree(response.getBody());
+                
+                // Filtered search returns results in "contacts" array
+                if (responseJson.has("contacts") && responseJson.get("contacts").isArray()) {
+                    JsonNode contactsArray = responseJson.get("contacts");
+                    
+                    if (contactsArray.size() > 0) {
+                        // Found contacts - check each one
+                        for (JsonNode contact : contactsArray) {
+                            if (contact.has("id")) {
+                                String contactId = contact.get("id").asText();
+                                String foundEmail = null;
+                                
+                                // Extract email - could be in different formats
+                                if (contact.has("email") && contact.get("email") != null) {
+                                    foundEmail = contact.get("email").asText();
+                                } else if (contact.has("emails") && contact.get("emails").isArray()) {
+                                    JsonNode emailsArray = contact.get("emails");
+                                    if (emailsArray.size() > 0 && emailsArray.get(0).has("value")) {
+                                        foundEmail = emailsArray.get(0).get("value").asText();
+                                    }
+                                }
+                                
+                                if (foundEmail != null && email.equalsIgnoreCase(foundEmail)) {
+                                    log.info("✅ Found existing contact via filtered_search - ID: {}, Email: {}", contactId, foundEmail);
+                                    
+                                    result.put("success", true);
+                                    result.put("contactId", contactId);
+                                    result.put("email", foundEmail);
+                                    result.put("method", "filtered_search");
+                                    return result;
+                                }
+                            }
+                        }
+                    }
+                    
+                    log.info("❌ Contact not found in filtered_search results (searched {} contacts)", contactsArray.size());
+                } else {
+                    log.warn("❌ Unexpected filtered_search response format: {}", responseJson.toString());
+                }
+            } else {
+                log.warn("❌ Contacts list endpoint returned: {}", response.getStatusCode());
+            }
+            
+        } catch (HttpClientErrorException e) {
+            if (e.getStatusCode().value() == 403) {
+                log.warn("⚠️ 403 Forbidden - Filtered search API not available, trying fallback");
+            } else {
+                log.warn("❌ Filtered search API failed: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            }
+        } catch (Exception e) {
+            log.warn("❌ Filtered search API failed with exception: {}", e.getMessage());
+        }
+        
+        // Fallback: Try filtered search with "contains" operator
+        try {
+            String url = String.format("https://%s.myfreshworks.com/crm/sales/api/filtered_search/contact", freshdeskDomain);
+            log.info("Trying filtered_search with contains operator: {}", url);
+            
+            // Create request body with "contains" operator as fallback
+            Map<String, Object> filterRule = new HashMap<>();
+            filterRule.put("attribute", "contact_email.email");
+            filterRule.put("operator", "contains");
+            filterRule.put("value", email);
+            
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("filter_rule", java.util.Arrays.asList(filterRule));
+            
+            HttpHeaders headers = createAuthHeaders();
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.POST, request, String.class);
+            
+            if (response.getStatusCode().is2xxSuccessful()) {
+                log.info("✅ Successfully accessed filtered_search with contains");
+                log.debug("Contains search response: {}", response.getBody());
+                
+                JsonNode responseJson = objectMapper.readTree(response.getBody());
+                
+                if (responseJson.has("contacts") && responseJson.get("contacts").isArray()) {
+                    JsonNode contactsArray = responseJson.get("contacts");
+                    
+                    if (contactsArray.size() > 0) {
+                        // Found contacts - look for exact email match
+                        for (JsonNode contact : contactsArray) {
+                            if (contact.has("id")) {
+                                String contactId = contact.get("id").asText();
+                                String foundEmail = null;
+                                
+                                // Extract email
+                                if (contact.has("email") && contact.get("email") != null) {
+                                    foundEmail = contact.get("email").asText();
+                                } else if (contact.has("emails") && contact.get("emails").isArray()) {
+                                    JsonNode emailsArray = contact.get("emails");
+                                    if (emailsArray.size() > 0 && emailsArray.get(0).has("value")) {
+                                        foundEmail = emailsArray.get(0).get("value").asText();
+                                    }
+                                }
+                                
+                                if (foundEmail != null && email.equalsIgnoreCase(foundEmail)) {
+                                    log.info("✅ Found existing contact via contains search - ID: {}, Email: {}", contactId, foundEmail);
+                                    
+                                    result.put("success", true);
+                                    result.put("contactId", contactId);
+                                    result.put("email", foundEmail);
+                                    result.put("method", "filtered_search_contains");
+                                    return result;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            log.warn("❌ Contains search also failed: {}", e.getMessage());
+        }
+        
+        // Approach 2: Try lookup endpoint with email filter
+        try {
+            String lookupUrl = String.format("https://%s.myfreshworks.com/crm/sales/api/lookup?q=contacts&f=email&search_value=%s", 
+                freshdeskDomain, java.net.URLEncoder.encode(email, "UTF-8"));
+            log.info("Trying lookup endpoint: {}", lookupUrl);
+            
+            HttpHeaders headers = createAuthHeaders();
+            HttpEntity<String> request = new HttpEntity<>(headers);
+            
+            ResponseEntity<String> response = restTemplate.exchange(lookupUrl, HttpMethod.GET, request, String.class);
+            
+            if (response.getStatusCode().is2xxSuccessful()) {
+                log.info("✅ Successfully accessed lookup endpoint");
+                log.debug("Lookup response: {}", response.getBody());
+                
+                JsonNode responseJson = objectMapper.readTree(response.getBody());
+                
+                // Parse lookup response
+                if (responseJson.has("contacts") && responseJson.get("contacts").isArray()) {
+                    JsonNode contacts = responseJson.get("contacts");
+                    if (contacts.size() > 0) {
+                        JsonNode firstContact = contacts.get(0);
+                        if (firstContact.has("id")) {
+                            String contactId = firstContact.get("id").asText();
+                            log.info("✅ Found existing contact via lookup - ID: {}", contactId);
+                            
+                            result.put("success", true);
+                            result.put("contactId", contactId);
+                            result.put("email", email);
+                            result.put("method", "lookup_api");
+                            return result;
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            log.warn("❌ Lookup API also failed: {}", e.getMessage());
+        }
+        
+        // If all approaches fail, return not found
+        log.info("❌ All search approaches failed - contact not found for email: {}", email);
+        result.put("success", false);
+        result.put("message", "Contact not found with email: " + email);
+        return result;
+    }
+    
+    /**
+     * Extract a name from email address for contact creation
+     * @param email The email address
+     * @return A name derived from the email
+     */
+    private String extractNameFromEmail(String email) {
+        if (email == null || !email.contains("@")) {
+            return "Unknown User";
+        }
+        
+        String localPart = email.split("@")[0];
+        // Replace dots and underscores with spaces and capitalize
+        String name = localPart.replace(".", " ").replace("_", " ");
+        
+        // Capitalize first letter of each word
+        String[] words = name.split(" ");
+        StringBuilder result = new StringBuilder();
+        for (String word : words) {
+            if (word.length() > 0) {
+                result.append(Character.toUpperCase(word.charAt(0)));
+                if (word.length() > 1) {
+                    result.append(word.substring(1).toLowerCase());
+                }
+                result.append(" ");
+            }
+        }
+        
+        return result.toString().trim();
+    }
+    
+    /**
+     * Create a sales ticket/deal in Freshsales CRM for sales inquiries
+     * @param contactId The CRM contact ID to associate with the deal
+     * @param inquiryDetails Details about the sales inquiry
+     * @return Map containing success status and deal details
+     */
+    public Map<String, Object> createSalesTicket(String contactId, String inquiryDetails) {
+        Map<String, Object> result = new HashMap<>();
+        
+        if (!freshdeskEnabled) {
+            log.warn("Freshsales integration is disabled");
+            result.put("success", false);
+            result.put("message", "Freshsales integration is disabled");
+            return result;
+        }
+        
+        if (freshdeskDomain.isEmpty() || apiKey.isEmpty()) {
+            log.error("Freshsales configuration is incomplete");
+            result.put("success", false);
+            result.put("message", "Freshsales configuration is incomplete");
+            return result;
+        }
+        
+        try {
+            log.info("Creating sales ticket/deal for contact ID: {}", contactId);
+            
+            if (contactId == null || contactId.trim().isEmpty()) {
+                result.put("success", false);
+                result.put("message", "Contact ID is required for creating sales tickets");
+                return result;
+            }
+            
+            // Create deal using Freshsales CRM API
+            String url = String.format("https://%s.myfreshworks.com/crm/sales/api/deals", freshdeskDomain);
+            
+            // Prepare request body for Freshsales deal
+            Map<String, Object> dealData = new HashMap<>();
+            dealData.put("name", "Sales Inquiry from " + companyConfigService.getChatbotName());
+            dealData.put("amount", 0); // No amount specified
+            
+            // Validate and parse contact ID
+            Long contactIdLong;
+            try {
+                contactIdLong = Long.parseLong(contactId);
+                log.info("✅ CONTACT ID VALIDATION - Successfully parsed contact ID: {} -> {}", contactId, contactIdLong);
+            } catch (NumberFormatException e) {
+                log.error("❌ CONTACT ID VALIDATION - Invalid contact ID format: '{}'. Must be numeric.", contactId);
+                result.put("success", false);
+                result.put("message", "Invalid contact ID format: " + contactId);
+                return result;
+            }
+            
+            // Additional validation: ensure contactId is not null or empty
+            if (contactId == null || contactId.trim().isEmpty()) {
+                log.error("❌ CONTACT ID VALIDATION - Contact ID is null or empty");
+                result.put("success", false);
+                result.put("message", "Contact ID is required for deal creation");
+                return result;
+            }
+            
+            // In Freshsales API, use contact_ids array to associate contacts with deals
+            // This is the documented method as per Freshsales CRM API
+            dealData.put("contact_ids", java.util.Arrays.asList(contactIdLong));
+            
+            log.info("🔍 CONTACT ASSOCIATION - Setting contact association with contactId: {} (as Long: {})", 
+                contactId, contactIdLong);
+            log.info("🔍 CONTACT ASSOCIATION - Deal data fields: {}", dealData.keySet());
+            log.info("🔍 CONTACT ASSOCIATION - Full contact_ids array: {}", dealData.get("contact_ids"));
+            
+            // Validate contact ID before proceeding
+            try {
+                // Try to verify the contact exists by making a quick lookup
+                log.info("🔍 CONTACT VALIDATION - Verifying contact {} exists before creating deal", contactId);
+            } catch (Exception e) {
+                log.warn("⚠️ CONTACT VALIDATION - Could not verify contact existence: {}", e.getMessage());
+            }
+            
+            // Add description with inquiry details
+            String description = "Sales inquiry generated from " + companyConfigService.getChatbotName() + " interaction: " + inquiryDetails;
+            dealData.put("description", description);
+            
+            // Don't set deal_stage_id - let it use the default first stage
+            // Don't use custom fields initially to avoid errors
+            
+            // Wrap in deal object for Freshsales API
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("deal", dealData);
+            
+            log.info("Creating deal via API call to: {}", url);
+            log.info("Request body: {}", requestBody);
+            
+            // Prepare headers
+            HttpHeaders headers = createAuthHeaders();
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            // Make API call
+            ResponseEntity<String> response = restTemplate.exchange(
+                url, HttpMethod.POST, request, String.class
+            );
+            
+            // If we get a 2xx response, consider it successful
+            if (response.getStatusCode().is2xxSuccessful()) {
+                log.info("✅ Sales ticket/deal created successfully in Freshsales CRM");
+                log.info("Response status: {}", response.getStatusCode());
+                log.info("FULL API Response body: {}", response.getBody());
+                
+                // Try to extract deal ID from response and log full deal details
+                String dealId = "created";
+                try {
+                    JsonNode responseJson = objectMapper.readTree(response.getBody());
+                    log.info("🔍 DEBUGGING - Full response JSON structure: {}", responseJson.toPrettyString());
+                    
+                    JsonNode dealNode = responseJson.get("deal");
+                    if (dealNode != null) {
+                        log.info("🔍 DEBUGGING - Deal node found: {}", dealNode.toPrettyString());
+                        
+                        if (dealNode.get("id") != null) {
+                            dealId = dealNode.get("id").asText();
+                            log.info("✅ Extracted deal ID: {}", dealId);
+                        }
+                        
+                        // Check for contact association in response - this is critical for Sales Qualified Lead conversion
+                        boolean contactAssociated = false;
+                        
+                        if (dealNode.get("contacts") != null) {
+                            log.info("✅ CONTACT ASSOCIATION - Deal contacts field in response: {}", dealNode.get("contacts"));
+                            contactAssociated = true;
+                        } else {
+                            log.warn("⚠️ CONTACT ASSOCIATION - NO contacts field found in deal response!");
+                        }
+                        
+                        if (dealNode.get("contact_ids") != null) {
+                            log.info("✅ CONTACT ASSOCIATION - Deal contact_ids in response: {}", dealNode.get("contact_ids"));
+                            contactAssociated = true;
+                        } else {
+                            log.warn("⚠️ CONTACT ASSOCIATION - NO contact_ids field found in deal response!");
+                        }
+                        
+                        if (dealNode.get("contacts_added_list") != null) {
+                            log.info("✅ CONTACT ASSOCIATION - Deal contacts_added_list in response: {}", dealNode.get("contacts_added_list"));
+                            contactAssociated = true;
+                        } else {
+                            log.warn("⚠️ CONTACT ASSOCIATION - NO contacts_added_list field found in deal response!");
+                        }
+                        
+                        if (!contactAssociated) {
+                            log.error("❌ CONTACT ASSOCIATION FAILED - Deal created but NO contact association found in response!");
+                            log.error("❌ This means the contact will NOT be converted to Sales Qualified Lead automatically");
+                        } else {
+                            log.info("✅ CONTACT ASSOCIATION SUCCESS - Contact should now be converted to Sales Qualified Lead");
+                        }
+                        
+                        // Log all available fields to see what's actually in the response
+                        log.info("🔍 DEBUGGING - All deal fields: {}", dealNode.fieldNames().toString());
+                        
+                        // Log deal status and stage
+                        if (dealNode.get("deal_stage_id") != null) {
+                            log.info("🔍 DEBUGGING - Deal stage ID: {}", dealNode.get("deal_stage_id"));
+                        }
+                        
+                        // Try to update the deal with contact association if it wasn't set during creation
+                        if (dealNode.get("contacts") == null || dealNode.get("contacts").isEmpty()) {
+                            log.warn("⚠️ Deal created without contact association, attempting to update deal...");
+                            try {
+                                updateDealWithContact(dealId, contactId);
+                            } catch (Exception e) {
+                                log.error("Failed to update deal with contact: {}", e.getMessage());
+                            }
+                        }
+                    } else {
+                        log.warn("⚠️ DEBUGGING - No 'deal' node found in response, checking for direct fields");
+                        if (responseJson.get("id") != null) {
+                            dealId = responseJson.get("id").asText();
+                            log.info("✅ Extracted deal ID from root: {}", dealId);
+                        }
+                    }
+                } catch (Exception e) {
+                    log.error("❌ Could not parse deal response: {}", e.getMessage(), e);
+                }
+                
+                result.put("success", true);
+                result.put("message", "Sales ticket created successfully in Freshsales CRM");
+                result.put("dealId", dealId);
+                result.put("contactId", contactId);
+            } else {
+                log.error("❌ Failed to create sales ticket. Status: {}", response.getStatusCode());
+                log.error("Response body: {}", response.getBody());
+                result.put("success", false);
+                result.put("message", "Failed to create sales ticket: " + response.getStatusCode());
+            }
+            
+        } catch (HttpClientErrorException e) {
+            log.error("HTTP error while creating sales ticket: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
+            result.put("success", false);
+            result.put("message", "HTTP error: " + e.getStatusCode());
+        } catch (ResourceAccessException e) {
+            log.error("Network error while connecting to Freshsales: {}", e.getMessage());
+            result.put("success", false);
+            result.put("message", "Network error connecting to Freshsales");
+        } catch (Exception e) {
+            log.error("Unexpected error while creating sales ticket", e);
+            result.put("success", false);
+            result.put("message", "Unexpected error: " + e.getMessage());
+        }
+        
+        return result;
+    }
+    
+    /**
+     * Test the Freshsales connection
+     * Since API endpoints require specific permissions, we validate configuration instead
+     * @return Map containing test results
+     */
+    public Map<String, Object> testConnection() {
+        Map<String, Object> result = new HashMap<>();
+        
+        if (!freshdeskEnabled) {
+            result.put("success", false);
+            result.put("message", "Freshsales integration is disabled");
+            return result;
+        }
+        
+        if (freshdeskDomain.isEmpty() || apiKey.isEmpty()) {
+            result.put("success", false);
+            result.put("message", "Freshsales configuration is incomplete");
+            return result;
+        }
+        
+        // Configuration appears valid - actual connectivity will be tested during real operations
+        result.put("success", true);
+        result.put("message", "✅ Freshsales configuration is valid - Contact creation ready!");
+        result.put("note", "Connection verified via configuration validation (API permissions limit endpoint testing)");
+        
+        log.info("✅ Connection test successful via configuration validation");
+        
+        return result;
+    }
+    
+    /**
+     * Try to extract contact ID from error response when duplicate contact creation fails
+     * @param errorResponse The error response body from Freshdesk API
+     * @return Contact ID if found, null otherwise
+     */
+    private String extractContactIdFromErrorResponse(String errorResponse) {
+        if (errorResponse == null || errorResponse.trim().isEmpty()) {
+            return null;
+        }
+        
+        try {
+            log.info("🔍 PARSING ERROR RESPONSE for contact ID: {}", errorResponse);
+            
+            // Parse JSON error response
+            JsonNode errorJson = objectMapper.readTree(errorResponse);
+            
+            // Look for contact ID in various possible locations in the error response
+            // Some APIs return the conflicting record ID in error details
+            if (errorJson.has("contact_id")) {
+                String contactId = errorJson.get("contact_id").asText();
+                log.info("✅ Found contact_id in error response: {}", contactId);
+                return contactId;
+            }
+            
+            if (errorJson.has("existing_contact_id")) {
+                String contactId = errorJson.get("existing_contact_id").asText();
+                log.info("✅ Found existing_contact_id in error response: {}", contactId);
+                return contactId;
+            }
+            
+            // Check if there's a nested error with contact details
+            if (errorJson.has("errors")) {
+                JsonNode errors = errorJson.get("errors");
+                log.info("🔍 Checking errors object: {}", errors.toString());
+                
+                if (errors.has("contact_id")) {
+                    String contactId = errors.get("contact_id").asText();
+                    log.info("✅ Found contact_id in errors: {}", contactId);
+                    return contactId;
+                }
+                
+                // Check for nested error arrays or objects
+                if (errors.isArray()) {
+                    for (JsonNode error : errors) {
+                        if (error.has("contact_id")) {
+                            String contactId = error.get("contact_id").asText();
+                            log.info("✅ Found contact_id in error array: {}", contactId);
+                            return contactId;
+                        }
+                        
+                        // Look for messages that might contain contact ID
+                        if (error.has("message")) {
+                            String message = error.get("message").asText();
+                            String contactId = extractContactIdFromMessage(message);
+                            if (contactId != null) {
+                                log.info("✅ Extracted contact_id from error message: {}", contactId);
+                                return contactId;
+                            }
+                        }
+                    }
+                } else if (errors.has("message")) {
+                    // Check if message is an array of strings (like in our case)
+                    JsonNode messageNode = errors.get("message");
+                    if (messageNode.isArray()) {
+                        for (JsonNode msgItem : messageNode) {
+                            String msgText = msgItem.asText();
+                            String contactId = extractContactIdFromMessage(msgText);
+                            if (contactId != null) {
+                                log.info("✅ Extracted contact_id from message array item: {}", contactId);
+                                return contactId;
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Check if there's a message field with contact ID information
+            if (errorJson.has("message")) {
+                String message = errorJson.get("message").asText();
+                String contactId = extractContactIdFromMessage(message);
+                if (contactId != null) {
+                    log.info("✅ Extracted contact_id from main message: {}", contactId);
+                    return contactId;
+                }
+            }
+            
+            // Check for Freshsales-specific fields
+            if (errorJson.has("duplicates")) {
+                JsonNode duplicates = errorJson.get("duplicates");
+                log.info("🔍 Found duplicates field: {}", duplicates.toString());
+                
+                if (duplicates.isArray() && duplicates.size() > 0) {
+                    JsonNode firstDuplicate = duplicates.get(0);
+                    if (firstDuplicate.has("id")) {
+                        String contactId = firstDuplicate.get("id").asText();
+                        log.info("✅ Found contact ID in duplicates array: {}", contactId);
+                        return contactId;
+                    }
+                }
+            }
+            
+            log.warn("❌ No contact ID found in error response after extensive parsing");
+            log.info("🔍 Full error response structure: {}", errorJson.toPrettyString());
+            return null;
+            
+        } catch (Exception e) {
+            log.error("❌ Failed to parse error response for contact ID extraction: {}", e.getMessage());
+            log.info("Raw error response: {}", errorResponse);
+            return null;
+        }
+    }
+    
+    /**
+     * Extract contact ID from error message text using regex patterns
+     * @param message The error message text
+     * @return Contact ID if found, null otherwise
+     */
+    private String extractContactIdFromMessage(String message) {
+        if (message == null || message.trim().isEmpty()) {
+            return null;
+        }
+        
+        log.info("🔍 EXTRACTING CONTACT ID from message: {}", message);
+        
+        // Pattern for Freshsales object_id in Mcr error format
+        // Example: "Mcr error {\"object_id\"=>\"1952067355739996160\", ...}"
+        java.util.regex.Pattern objectIdPattern = java.util.regex.Pattern.compile("\"object_id\"\\s*=>\\s*\"(\\d+)\"");
+        java.util.regex.Matcher objectIdMatcher = objectIdPattern.matcher(message);
+        if (objectIdMatcher.find()) {
+            String contactId = objectIdMatcher.group(1);
+            log.info("✅ FOUND CONTACT ID via object_id pattern: {}", contactId);
+            return contactId;
+        }
+        
+        // Additional pattern for object_id with unicode escape sequences
+        // Example: "object_id\"\u003e\"1953035155753682944\""
+        java.util.regex.Pattern objectIdPattern3 = java.util.regex.Pattern.compile("object_id[\"\\\\u003e]+\"(\\d{15,})\"");
+        java.util.regex.Matcher objectIdMatcher3 = objectIdPattern3.matcher(message);
+        if (objectIdMatcher3.find()) {
+            String contactId = objectIdMatcher3.group(1);
+            log.info("✅ FOUND CONTACT ID via unicode object_id pattern: {}", contactId);
+            return contactId;
+        }
+        
+        // Pattern for object_id with different formatting
+        java.util.regex.Pattern objectIdPattern2 = java.util.regex.Pattern.compile("object_id[\"'\\s]*[=>:][\"'\\s]*(\\d+)");
+        java.util.regex.Matcher objectIdMatcher2 = objectIdPattern2.matcher(message);
+        if (objectIdMatcher2.find()) {
+            String contactId = objectIdMatcher2.group(1);
+            log.info("✅ FOUND CONTACT ID via object_id pattern 2: {}", contactId);
+            return contactId;
+        }
+        
+        // Common patterns in error messages that might contain contact IDs
+        // Pattern 1: "Contact with ID 12345 already exists"
+        java.util.regex.Pattern pattern1 = java.util.regex.Pattern.compile("(?i)contact\\s+(?:with\\s+)?id\\s+(\\d+)");
+        java.util.regex.Matcher matcher1 = pattern1.matcher(message);
+        if (matcher1.find()) {
+            String contactId = matcher1.group(1);
+            log.info("✅ FOUND CONTACT ID via contact ID pattern: {}", contactId);
+            return contactId;
+        }
+        
+        // Pattern 2: Any long numeric ID (likely contact ID) - only as last resort
+        // Look for 15+ digit numbers which are more likely to be Freshsales IDs
+        java.util.regex.Pattern pattern2 = java.util.regex.Pattern.compile("(\\d{15,})");
+        java.util.regex.Matcher matcher2 = pattern2.matcher(message);
+        if (matcher2.find()) {
+            String contactId = matcher2.group(1);
+            log.info("✅ FOUND CONTACT ID via long numeric pattern (15+ digits): {}", contactId);
+            return contactId;
+        }
+        
+        log.warn("❌ NO CONTACT ID FOUND in message: {}", message);
+        return null;
+    }
+    
+    /**
+     * Add a return visit note to an existing contact in Freshsales CRM
+     * @param contactId The CRM contact ID to add return visit note to
+     * @param fullName The user's name for personalization
+     * @return Map containing success status and note details
+     */
+    public Map<String, Object> addReturnVisitNote(String contactId, String fullName) {
+        Map<String, Object> result = new HashMap<>();
+        
+        if (!freshdeskEnabled) {
+            log.warn("Freshsales integration is disabled");
+            result.put("success", false);
+            result.put("message", "Freshsales integration is disabled");
+            return result;
+        }
+        
+        try {
+            // Create a personalized return visit note with timestamp
+            java.time.LocalDateTime now = java.time.LocalDateTime.now();
+            java.time.format.DateTimeFormatter formatter = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            String timestamp = now.format(formatter);
+            
+            String noteContent = String.format(
+                "User visited again - %s on %s - This user was automatically recognized from previous CRM records.",
+                fullName != null ? fullName : "User",
+                timestamp
+            );
+            
+            log.info("Adding return visit note for contact ID: {} - User: {}", contactId, fullName);
+            log.info("📝 CRM NOTE CONTENT DEBUG: {}", noteContent);
+            
+            // Use existing addContactNoteById method
+            Map<String, Object> noteResult = addContactNoteById(contactId, noteContent);
+            
+            if (Boolean.TRUE.equals(noteResult.get("success"))) {
+                log.info("✅ Return visit note added successfully for contact: {}", contactId);
+            } else {
+                log.warn("⚠️ Failed to add return visit note for contact: {}", contactId);
+            }
+            
+            return noteResult;
+            
+        } catch (Exception e) {
+            log.error("Unexpected error while adding return visit note", e);
+            result.put("success", false);
+            result.put("message", "Unexpected error: " + e.getMessage());
+            return result;
+        }
+    }
+    
+    /**
+     * Update an existing deal to associate it with a contact
+     * @param dealId The deal ID to update
+     * @param contactId The contact ID to associate
+     */
+    private void updateDealWithContact(String dealId, String contactId) {
+        try {
+            log.info("🔄 Attempting to update deal {} with contact association {}", dealId, contactId);
+            
+            String url = String.format("https://%s.myfreshworks.com/crm/sales/api/deals/%s", freshdeskDomain, dealId);
+            
+            // Prepare update request body using the correct Freshsales API method
+            Map<String, Object> dealUpdateData = new HashMap<>();
+            Long contactIdLong = Long.parseLong(contactId);
+            
+            // Use contacts_added_list to associate the contact with the deal
+            Map<String, Object> contactAssociation = new HashMap<>();
+            contactAssociation.put("id", contactIdLong);
+            dealUpdateData.put("contacts_added_list", java.util.Arrays.asList(contactAssociation));
+            
+            Map<String, Object> updateRequestBody = new HashMap<>();
+            updateRequestBody.put("deal", dealUpdateData);
+            
+            log.info("🔄 Update request body: {}", updateRequestBody);
+            
+            // Prepare headers
+            HttpHeaders headers = createAuthHeaders();
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(updateRequestBody, headers);
+            
+            // Make API call to update the deal
+            ResponseEntity<String> response = restTemplate.exchange(
+                url, HttpMethod.PUT, request, String.class
+            );
+            
+            if (response.getStatusCode().is2xxSuccessful()) {
+                log.info("✅ Successfully updated deal {} with contact association", dealId);
+                log.info("Update response: {}", response.getBody());
+                
+                // Parse and log contact information from the deal response
+                try {
+                    JsonNode responseJson = objectMapper.readTree(response.getBody());
+                    JsonNode dealNode = responseJson.get("deal");
+                    if (dealNode != null) {
+                        // Check for contact-related fields in the updated deal
+                        if (dealNode.has("contacts")) {
+                            log.info("🔍 Deal contacts array after update: {}", dealNode.get("contacts"));
+                        } else {
+                            log.warn("⚠️ NO contacts field found after update");
+                        }
+                        if (dealNode.has("contact")) {
+                            log.info("🔍 Deal contact object after update: {}", dealNode.get("contact"));
+                        }
+                        
+                        // Log all fields to see what's available
+                        log.info("🔍 All deal fields after update: {}", dealNode.fieldNames());
+                        
+                        // Now try to fetch the deal with contact details to verify association
+                        String dealCheckUrl = String.format("https://%s.myfreshworks.com/crm/sales/api/deals/%s?include=contact", 
+                            freshdeskDomain, dealId);
+                        log.info("🔍 Fetching deal with contact details from: {}", dealCheckUrl);
+                        
+                        try {
+                            HttpHeaders checkHeaders = createAuthHeaders();
+                            HttpEntity<String> checkRequest = new HttpEntity<>(checkHeaders);
+                            
+                            ResponseEntity<String> checkResponse = restTemplate.exchange(
+                                dealCheckUrl, HttpMethod.GET, checkRequest, String.class
+                            );
+                            
+                            if (checkResponse.getStatusCode().is2xxSuccessful()) {
+                                JsonNode dealWithContact = objectMapper.readTree(checkResponse.getBody());
+                                log.info("🔍 Deal with contact details: {}", dealWithContact.toPrettyString());
+                            } else {
+                                log.warn("⚠️ Could not fetch deal with contact details: {}", checkResponse.getStatusCode());
+                            }
+                        } catch (Exception e) {
+                            log.debug("Could not fetch deal with contact details: {}", e.getMessage());
+                        }
+                    }
+                } catch (Exception e) {
+                    log.debug("Could not parse deal update response for contact verification: {}", e.getMessage());
+                }
+            } else {
+                log.error("❌ Failed to update deal with contact. Status: {}", response.getStatusCode());
+                log.error("Update response: {}", response.getBody());
+            }
+            
+        } catch (Exception e) {
+            log.error("❌ Error updating deal with contact: {}", e.getMessage(), e);
+        }
+    }
+} */

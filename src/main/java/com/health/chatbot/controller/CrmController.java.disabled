@@ -1,0 +1,379 @@
+package com.health.chatbot.controller;
+
+/*
+DISABLED - CrmController replaced with EmailService for 75Health
+This entire controller has been commented out and replaced with email notifications.
+
+import com.health.chatbot.service.FreshdeskService;
+import com.health.chatbot.service.ChatHistoryService;
+import com.health.chatbot.service.ContactExtractionService;
+import com.health.chatbot.service.EnvironmentDetectionService;
+import com.health.chatbot.config.FreshdeskConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import jakarta.servlet.http.HttpServletRequest;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * Controller for CRM integration operations
+ * Handles Freshdesk contact synchronization
+ */
+@RestController
+@RequestMapping("/api/crm")
+@CrossOrigin
+public class CrmController {
+    
+    private static final Logger log = LoggerFactory.getLogger(CrmController.class);
+    
+    @Autowired
+    private FreshdeskService freshdeskService;
+    
+    @Autowired
+    private ChatHistoryService chatHistoryService;
+    
+    @Autowired
+    private ContactExtractionService contactExtractionService;
+    
+    @Autowired
+    private EnvironmentDetectionService environmentDetectionService;
+    
+    @Autowired
+    private FreshdeskConfig freshdeskConfig;
+    
+    /**
+     * Sync contact information to Freshdesk CRM
+     * @param contactData Map containing name, email, and optionally userId
+     * @return Response with sync status
+     */
+    @PostMapping("/sync-contact")
+    public ResponseEntity<Map<String, Object>> syncContact(@RequestBody Map<String, String> contactData,
+                                                          @RequestHeader(value = "User-ID", required = false) String userId,
+                                                          HttpServletRequest request) {
+        log.info("Received request to sync contact to CRM");
+        
+        // Detect environment for tagging
+        String environmentTag = environmentDetectionService.detectEnvironmentTag(request);
+        log.info("Detected environment tag: {} for CRM contact creation", environmentTag);
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            // Validate input
+            String name = contactData.get("name");
+            String email = contactData.get("email");
+            
+            if (name == null || name.trim().isEmpty()) {
+                response.put("success", false);
+                response.put("message", "Name is required");
+                return ResponseEntity.badRequest().body(response);
+            }
+            
+            if (email == null || email.trim().isEmpty()) {
+                response.put("success", false);
+                response.put("message", "Email is required");
+                return ResponseEntity.badRequest().body(response);
+            }
+            
+            // Basic email validation
+            if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+                response.put("success", false);
+                response.put("message", "Invalid email format");
+                return ResponseEntity.badRequest().body(response);
+            }
+            
+            log.info("Syncing contact to Freshdesk - Raw Name: {}, Email: {}", name, email);
+            
+            // Clean the name using contact extraction service before sending to CRM
+            // This handles cases where frontend sends raw text like "Iam manick and email is"
+            String cleanedName = cleanContactName(name.trim());
+            
+            if (cleanedName == null || cleanedName.trim().isEmpty()) {
+                log.warn("Name cleaning resulted in empty name. Using original name: {}", name);
+                cleanedName = name.trim();
+            }
+            
+            log.info("Using cleaned name for CRM: '{}' (original: '{}')", cleanedName, name);
+            
+            // With admin API key, use search-first approach for better duplicate detection
+            log.info("🔍 SEARCHING FOR EXISTING CONTACT - Using admin API permissions to search by email");
+            Map<String, Object> existingContactResult = freshdeskService.findContactByEmail(email.trim());
+            Map<String, Object> result = new HashMap<>();
+            String contactId = null; // Declare contactId variable
+            
+            if ((Boolean) existingContactResult.getOrDefault("success", false)) {
+                // Contact already exists - we found it via search
+                String existingContactId = (String) existingContactResult.get("contactId");
+                log.info("✅ EXISTING CONTACT FOUND - Contact already exists with email: {} and real ID: {}", email, existingContactId);
+                
+                // Add a revisit note using the real contact ID from search
+                String noteContent = String.format("User visited again on %s. Previous name: %s", 
+                    LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")),
+                    cleanedName);
+                
+                Map<String, Object> noteResult = freshdeskService.addContactNoteById(existingContactId, noteContent);
+                
+                if ((Boolean) noteResult.getOrDefault("success", false)) {
+                    log.info("✅ REVISIT NOTE ADDED - Successfully added 'visiting again' note to contact: {}", existingContactId);
+                    result.put("success", true);
+                    result.put("message", "Contact already exists - added revisit note");
+                    result.put("contactId", existingContactId);
+                    result.put("action", "revisit_note_added");
+                    result.put("noteId", noteResult.get("noteId"));
+                } else {
+                    log.warn("⚠️ NOTE CREATION FAILED - Could not add note to contact: {}", noteResult.get("message"));
+                    result.put("success", true);
+                    result.put("message", "Contact already exists (note creation failed)");
+                    result.put("contactId", existingContactId);
+                    result.put("action", "duplicate_found");
+                    result.put("noteError", noteResult.get("message"));
+                }
+            } else {
+                // Contact doesn't exist via search - create new contact
+                log.info("🆕 CREATING NEW CONTACT - No existing contact found via search, creating new one");
+                result = freshdeskService.createContact(cleanedName, email.trim(), environmentTag);
+                
+                // Check if creation failed due to duplicate (backup detection)
+                String action = (String) result.get("action");
+                contactId = (String) result.get("contactId"); // Re-use existing contactId variable
+                
+                if ("duplicate_extracted".equals(action) || "duplicate_assumed".equals(action) || 
+                    (contactId != null && contactId.startsWith("existing_"))) {
+                    
+                    log.warn("⚠️ SEARCH MISSED DUPLICATE - Contact creation detected duplicate that search missed");
+                    log.info("🔄 ATTEMPTING FALLBACK NOTE CREATION - Trying to add note with available contact info");
+                    
+                    // Try to add a note even with limited contact ID info
+                    if (contactId != null && !contactId.startsWith("existing_")) {
+                        String noteContent = String.format("User visited again on %s. Previous name: %s", 
+                            LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")),
+                            cleanedName);
+                        
+                        Map<String, Object> noteResult = freshdeskService.addContactNoteById(contactId, noteContent);
+                        
+                        if ((Boolean) noteResult.getOrDefault("success", false)) {
+                            log.info("✅ FALLBACK NOTE ADDED - Successfully added revisit note");
+                            result.put("action", "revisit_note_added");
+                            result.put("noteId", noteResult.get("noteId"));
+                            result.put("message", "Contact already exists - added revisit note (fallback method)");
+                        }
+                    }
+                } else if ((Boolean) result.getOrDefault("success", false)) {
+                    // Successful new contact creation
+                    log.info("✅ NEW CONTACT CREATED - Contact with email: {} created successfully", email);
+                    result.put("action", "contact_created");
+                }
+            }
+            
+            if ((Boolean) result.get("success")) {
+                contactId = (String) result.get("contactId"); // Re-use the existing contactId variable
+                log.info("Successfully synced contact to Freshdesk: {} with ID: {}", email, contactId);
+                
+                // Store the CRM contact ID AND contact info in the user record if userId is provided
+                if (userId != null && !userId.trim().isEmpty()) {
+                    log.info("Storing CRM contact ID {} and contact info for user {}", contactId, userId);
+                    
+                    // First update contact information
+                    boolean contactInfoSuccess = chatHistoryService.updateUserContactInfo(userId, name.trim(), email.trim());
+                    if (contactInfoSuccess) {
+                        log.info("✅ Successfully updated contact info for user {}", userId);
+                    } else {
+                        log.warn("⚠️ Failed to update contact info for user {}", userId);
+                    }
+                    
+                    // Then store the CRM contact ID
+                    boolean crmIdSuccess = chatHistoryService.updateUserCrmContactId(userId, contactId);
+                    if (crmIdSuccess) {
+                        log.info("✅ Successfully stored CRM contact ID for user {}", userId);
+                    } else {
+                        log.warn("⚠️ Failed to store CRM contact ID for user {}", userId);
+                    }
+                }
+                
+                response.put("success", true);
+                response.put("message", (String) result.getOrDefault("message", "Contact synced successfully"));
+                response.put("contactId", contactId);
+                
+                // Include additional fields from the detailed result
+                if (result.containsKey("action")) {
+                    response.put("action", result.get("action"));
+                }
+                if (result.containsKey("noteId")) {
+                    response.put("noteId", result.get("noteId"));
+                }
+                
+                return ResponseEntity.ok(response);
+            } else {
+                String errorMessage = (String) result.get("message");
+                log.error("Failed to sync contact to Freshdesk: {}", errorMessage);
+                response.put("success", false);
+                
+                // Provide more specific error messages based on the error type
+                if (errorMessage != null && errorMessage.contains("403")) {
+                    response.put("message", "CRM API key lacks permissions to create contacts. Please check CRM configuration.");
+                } else if (errorMessage != null && errorMessage.contains("401")) {
+                    response.put("message", "CRM API authentication failed. Please check API key configuration.");
+                } else {
+                    response.put("message", "CRM service unavailable: " + errorMessage);
+                }
+                
+                return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
+            }
+            
+        } catch (Exception e) {
+            log.error("Unexpected error while syncing contact to CRM", e);
+            response.put("success", false);
+            response.put("message", "Internal server error");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+    
+    /**
+     * Get CRM integration status
+     * @return Response with configuration status
+     */
+    @GetMapping("/status")
+    public ResponseEntity<Map<String, Object>> getCrmStatus() {
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            response.put("enabled", freshdeskConfig.isFreshdeskEnabled());
+            response.put("configured", freshdeskConfig.isValidConfiguration());
+            response.put("domain", freshdeskConfig.getFreshdeskDomain());
+            response.put("apiKeyStatus", freshdeskConfig.getApiKeyStatus());
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (Exception e) {
+            log.error("Error getting CRM status", e);
+            response.put("success", false);
+            response.put("message", "Error getting CRM status");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+    
+    /**
+     * Test CRM connection
+     * @return Response with connection test results
+     */
+    @GetMapping("/test-connection")
+    public ResponseEntity<Map<String, Object>> testConnection() {
+        log.info("Testing Freshdesk connection");
+        
+        try {
+            Map<String, Object> result = freshdeskService.testConnection();
+            
+            if ((Boolean) result.get("success")) {
+                return ResponseEntity.ok(result);
+            } else {
+                return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(result);
+            }
+            
+        } catch (Exception e) {
+            log.error("Error testing CRM connection", e);
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", false);
+            response.put("message", "Connection test failed");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+    
+    /**
+     * Health check endpoint for CRM integration
+     * @return Simple health status
+     */
+    @GetMapping("/health")
+    public ResponseEntity<Map<String, Object>> healthCheck() {
+        Map<String, Object> response = new HashMap<>();
+        
+        boolean isConfigured = freshdeskService.isConfigured();
+        
+        response.put("status", isConfigured ? "UP" : "DOWN");
+        response.put("service", "Freshdesk CRM");
+        response.put("configured", isConfigured);
+        
+        // Add detailed status information
+        if (isConfigured) {
+            response.put("functionality", "Contact creation operational");
+            response.put("duplicateDetection", "Disabled (API permissions)");
+            response.put("note", "Core functionality working - contact creation verified");
+        } else {
+            response.put("functionality", "Not configured");
+            response.put("note", "CRM integration requires configuration");
+        }
+        
+        return ResponseEntity.ok(response);
+    }
+    
+    /**
+     * Clean contact name using the same logic as contact extraction service
+     * This handles cases where frontend sends raw text like "Iam manick and email is"
+     * @param rawName The raw name text that might need cleaning
+     * @return Cleaned name or null if cleaning fails
+     */
+    private String cleanContactName(String rawName) {
+        if (rawName == null || rawName.trim().isEmpty()) {
+            return null;
+        }
+        
+        try {
+            // Use the contact extraction service to extract and clean the name
+            // This creates a fake message with the name to leverage existing cleaning logic
+            String testMessage = rawName + " test@example.com";
+            ContactExtractionService.ContactInfo contactInfo = contactExtractionService.extractContactInfo(testMessage);
+            
+            if (contactInfo != null && contactInfo.getFullName() != null && !contactInfo.getFullName().trim().isEmpty()) {
+                log.debug("Successfully cleaned name: '{}' -> '{}'", rawName, contactInfo.getFullName());
+                return contactInfo.getFullName();
+            }
+            
+            // Fallback: simple cleaning for common patterns
+            String cleaned = rawName;
+            
+            // Remove common prefixes
+            cleaned = cleaned.replaceAll("(?i)^(iam|i am|i'm|im|my name is|name is|call me)\\s+", "");
+            
+            // Remove email-related suffixes
+            cleaned = cleaned.replaceAll("(?i)\\s+(and\\s+)?email\\s+(is\\s*)?.*$", "");
+            
+            // Trim and capitalize
+            cleaned = cleaned.trim();
+            if (!cleaned.isEmpty()) {
+                // Capitalize first letter of each word
+                String[] words = cleaned.split("\\s+");
+                StringBuilder result = new StringBuilder();
+                for (int i = 0; i < words.length; i++) {
+                    if (i > 0) result.append(" ");
+                    String word = words[i].toLowerCase();
+                    if (word.length() > 0) {
+                        result.append(Character.toUpperCase(word.charAt(0)));
+                        if (word.length() > 1) {
+                            result.append(word.substring(1));
+                        }
+                    }
+                }
+                cleaned = result.toString();
+            }
+            
+            // Validate the cleaned name contains only letters and spaces
+            if (cleaned.matches("^[a-zA-Z\\s]+$") && cleaned.length() > 0) {
+                log.debug("Fallback cleaning successful: '{}' -> '{}'", rawName, cleaned);
+                return cleaned;
+            }
+            
+            log.debug("Name cleaning failed for: '{}'", rawName);
+            return null;
+            
+        } catch (Exception e) {
+            log.error("Error cleaning contact name: {}", e.getMessage());
+            return null;
+        }
+    }
+} */

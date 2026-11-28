@@ -1,0 +1,2941 @@
+[
+  {
+    "id": "75health-patient-creation-001",
+    "category": "patient_management",
+    "title": "How to create a new patient in 75Health",
+    "content": "To create a new patient in 75Health: 1. Log into your 75Health EHR system. 2. Navigate to the Patient Management section from the main dashboard. 3. Click on 'Add New Patient' or 'Create Patient' button. 4. Fill in the required patient information: - Personal details (Name, Date of Birth, Gender) - Contact information (Phone, Email, Address) - Emergency contact details - Insurance information (if applicable) - Medical history and allergies. 5. Upload patient photo if needed. 6. Save the patient record. 7. The patient will receive login credentials if patient portal access is enabled. The system will automatically generate a unique patient ID for tracking and future reference. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health User Guide",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "create",
+        "new patient",
+        "patient creation",
+        "add patient",
+        "patient registration",
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-patient-creation-002",
+    "category": "patient_management",
+    "title": "Step-by-step patient registration process",
+    "content": "Complete patient registration process in 75Health: Step 1: Access Patient Module - From the main dashboard, click on 'Patients' or 'Patient Management'. Step 2: Initiate New Registration - Click 'Add New Patient' button (usually a + icon). Step 3: Enter Basic Information - Patient Name (First, Middle, Last), Date of Birth, Gender, Social Security Number (if required). Step 4: Add Contact Details - Primary phone number, Email address, Home address, Preferred communication method. Step 5: Insurance and Billing - Insurance provider details, Policy numbers, Billing address if different. Step 6: Medical Information - Known allergies, Current medications, Medical history, Emergency contacts. Step 7: Review and Save - Double-check all information, Click 'Save' or 'Create Patient'. Step 8: Generate Patient ID - System automatically creates unique patient identifier. The patient record is now active and ready for appointments, medical records, and billing. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health Training Manual",
+      "last_updated": "2025",
+      "keywords": [
+        "patient registration",
+        "step by step",
+        "create patient",
+        "patient setup",
+        "new patient process",
+        "registration steps",
+        "75health tutorial"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-018",
+    "category": "billing_revenue",
+    "title": "What payment methods are accepted",
+    "content": "We accept credit/debit cards, online banking, and various digital payment methods, depending on your region For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-071",
+    "category": "billing_revenue",
+    "title": "Can I generate and send invoices directly from 75Health",
+    "content": "Yes, you can create and send invoices seamlessly from the platform for efficient billing management. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health",
+        "billing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-086",
+    "category": "billing_revenue",
+    "title": "Can I set up custom billing codes",
+    "content": "Yes, you can create and manage custom billing codes as per your requirements.For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "custom",
+        "75health",
+        "billing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-130",
+    "category": "billing_revenue",
+    "title": "Is there a feature to track outstanding payments and dues",
+    "content": "Yes, billing modules include payment status tracking and reminders. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "reminder",
+        "75health",
+        "billing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-141",
+    "category": "billing_revenue",
+    "title": "What are 75Health payment options",
+    "content": "75Health supports payment gateways including Stripe, Amazon Pay, and Razorpay. Recurring scheduled payments are available through Stripe (credit/debit cards). One-time payments can be made via Amazon Pay (US and other regions) and Razorpay (India), with multiple supported payment methods like UPI, cards, wallets, and net banking. Users receive email acknowledgments and can track payment history via account settings. For More Details, Kindly Visit: https://blog.75health.com/supported-payment-channels-75health-ehr/",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "support",
+        "schedule",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/supported-payment-channels-75health-ehr/"
+  },
+  {
+    "id": "75health-002",
+    "category": "communication",
+    "title": "Is SMS functionality available",
+    "content": "Yes, we offer SMS functionality for appointment scheduling, reminders,cancellations and refills. This feature is available starting from our Premium plan.  For More Details, Kindly Visit:[https://www.75health.com/pricing].",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "reminder",
+        "sms",
+        "appointment",
+        "pricing",
+        "plan",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/pricing"
+  },
+  {
+    "id": "75health-054",
+    "category": "communication",
+    "title": "Can I enable notifications for critical alerts",
+    "content": "Yes, you can enable email notifications to receive important updates and alerts.For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-066",
+    "category": "communication",
+    "title": "Can I send bulk messages or emails to patients",
+    "content": "Currently, bulk messaging is not supported on the platform.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "support"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-134",
+    "category": "communication",
+    "title": "Can I receive alerts for expiring medications or licenses",
+    "content": "Yes, alerts for expiring stock, licenses, or documents can be configured. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health",
+        "document",
+        "medication"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-016",
+    "category": "customization",
+    "title": "Can I customize templates in 75Health",
+    "content": "Yes, we offer predefined templates with customization options tailored for a personalized experience.\n\nYou can adjust the template view using the show/hide feature for each module. Simply set a module to 'show' to make it visible in the EHR or 'hide' to remove it from view. However, adding new modules or modifying the content within the templates is not supported For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "template",
+        "support",
+        "ehr",
+        "custom",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-106",
+    "category": "customization",
+    "title": "Does 75Health offer health screening templates",
+    "content": "Yes, health screening templates can be customized and used during check-ups. For More Details, Kindly Visit: https://75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "template",
+        "custom",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://75health.com/"
+  },
+  {
+    "id": "75health-136",
+    "category": "customization",
+    "title": "Are there customizable KPIs for practice performance monitoring",
+    "content": "Yes, KPIs such as revenue, appointments, and patient volume can be customized and tracked. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "appointment",
+        "ehr",
+        "custom",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-157",
+    "category": "customization",
+    "title": "Can 75Health customize solutions",
+    "content": "75Health offers customization options particularly in the Enterprise plan for tailored healthcare solutions. For More Details, Kindly Visit: https://www.75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "custom",
+        "plan",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/"
+  },
+  {
+    "id": "75health-050",
+    "category": "document_management",
+    "title": "Can I attach images and Docs to patient records",
+    "content": "Yes, you can upload and attach images, lab results, and other documents to patient records, ensuring comprehensive case management. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "document",
+        "ehr",
+        "upload",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-128",
+    "category": "document_management",
+    "title": "Can I set default templates for faster patient documentation",
+    "content": "Yes, templates can be pre-defined and reused across patient visits. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "template",
+        "patient",
+        "document",
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-009",
+    "category": "features",
+    "title": "Is Telemedicine available",
+    "content": "Yes, our platform supports Telemedicine, allowing you to schedule online consultations with your patients. For More Details, Kindly Visit: https://www.75health.com/service/tele-health",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "telemedicine",
+        "patient",
+        "support",
+        "schedule",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/service/tele-health"
+  },
+  {
+    "id": "75health-011",
+    "category": "features",
+    "title": "Is 75Health cloud-based or on-premise",
+    "content": "75Health is a fully cloud-based EHR platform, providing secure access from anywhere—no installation required. For More Details, Kindly Visit: https://www.75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "cloud",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/"
+  },
+  {
+    "id": "75health-012",
+    "category": "features",
+    "title": "Can multiple users access the platform",
+    "content": "Yes, multiple users—including doctors, nurses, and staff—can access the platform with role-based permissions for secure and controlled access.For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-014",
+    "category": "features",
+    "title": "Is there a free trial available",
+    "content": "Yes, we offer a 14-day free trial, allowing you to explore all features before subscribing—no credit card required! For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "free trial",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-015",
+    "category": "features",
+    "title": "What happens after my free trial ends",
+    "content": "After the trial ends, you can subscribe to a plan of your choice to continue using 75Health seamlessly. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "plan",
+        "free trial",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-022",
+    "category": "features",
+    "title": "Can I generate medical certificates from the platform",
+    "content": "No, generating medical certificates is not supported.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "support"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-028",
+    "category": "features",
+    "title": "Can I add multiple branches under one account",
+    "content": "Yes, you can manage multiple branches seamlessly under a single 75Health account. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-037",
+    "category": "features",
+    "title": "Are there additional charges for extra users",
+    "content": "We provide free access for Front Desk, Lab User, and Pharmacy User roles, allowing them to use only their respective modules. However, adding a Doctor or Standard User with full access to all modules will incur an additional charge equal to the plan amount per user. For More Details, Kindly Visit:  https://www.75health.com/pricing",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "75health",
+        "plan",
+        "free trial",
+        "pricing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/pricing"
+  },
+  {
+    "id": "75health-038",
+    "category": "features",
+    "title": "Do you offer a referral program",
+    "content": "Yes, you can earn subscription credit through our Refer & Earn program when you refer others to 75Health. https://www.75health.com/ehr-migration",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/ehr-migration"
+  },
+  {
+    "id": "75health-039",
+    "category": "features",
+    "title": "Can I restrict access to certain features for staff",
+    "content": "Yes, 75Health offers role-based access control, allowing users to have permissions based on their roles.For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-041",
+    "category": "features",
+    "title": "Do you have tutorial videos",
+    "content": "Yes, we offer comprehensive tutorial videos to guide you through our platform.For More Details, Kindly Visit:  https://www.youtube.com/@75Health-com",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.youtube.com/@75Health-com"
+  },
+  {
+    "id": "75health-043",
+    "category": "features",
+    "title": "Can I deactivate a user without deleting their data",
+    "content": "Yes, you can disable user access without losing any data.For More Details, Kindly Visit:   https://blog.75health.com/activate-and-deactivate-users-75health-ehr/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/activate-and-deactivate-users-75health-ehr/"
+  },
+  {
+    "id": "75health-044",
+    "category": "features",
+    "title": "Do you offer a white-label solution",
+    "content": "Yes, we offer a complete white-label solution, allowing you to customize branding as per your needs. For More Details, Kindly Visit:  https://www.75health.com/collaborator/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "custom",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/collaborator/"
+  },
+  {
+    "id": "75health-045",
+    "category": "features",
+    "title": "Can I assign different roles to users",
+    "content": "Yes, you can assign different roles. Role-based access ensures secure and controlled permissions for users. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-046",
+    "category": "features",
+    "title": "How do I know if there are new updates",
+    "content": "Yes, we notify users about updates through email and platform alerts. For More Details, Kindly Visit:   https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-048",
+    "category": "features",
+    "title": "Can I use 75Health offline",
+    "content": "No, 75Health requires an active internet connection to function.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-052",
+    "category": "features",
+    "title": "Can I track doctor availability in real time",
+    "content": "Yes, 75Health allows you to efficiently manage and track doctor schedules in real time. For More Details, Kindly Visit: \nhttps://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "schedule",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-053",
+    "category": "features",
+    "title": "Does 75Health offer a discharge summary feature",
+    "content": "Yes, you can generate discharge summaries for patients. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-055",
+    "category": "features",
+    "title": "Can I enable keyboard shortcuts for faster navigation",
+    "content": "Yes, keyboard shortcuts are supported for quick navigation and enhanced efficiency.For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-058",
+    "category": "features",
+    "title": "Is there a demo version available before signing up",
+    "content": "Yes, we offer a 14-day free trial. You can explore all features during this period, and if satisfied, you can choose a plan and subscribe. For More Details, Kindly Visit:  https://www.75health.com/book-product-demo",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "plan",
+        "free trial",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/book-product-demo"
+  },
+  {
+    "id": "75health-060",
+    "category": "features",
+    "title": "Can I track user activity and login history",
+    "content": "Yes, 75Health provides an audit log that tracks user activity, including login history, changes made to patient records, and other critical actions. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "record",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-061",
+    "category": "features",
+    "title": "How do I recover a forgotten password",
+    "content": "You can reset your password by clicking the \"Forgot Password\" option on the login page and following the email verification process. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-064",
+    "category": "features",
+    "title": "Can I set up clinical workflows and protocols",
+    "content": "No, automated clinical workflows are not supported, but you can manually define treatment protocols within patient notes.For More Details, Kindly Visit:   https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "support",
+        "workflow",
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-065",
+    "category": "features",
+    "title": "Does 75Health offer chronic disease management tools",
+    "content": "Yes, patient records can track chronic disease history, medications, and ongoing treatments. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "medication",
+        "ehr",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-069",
+    "category": "features",
+    "title": "Can I conduct video consultations within the platform",
+    "content": "Yes, 75Health offers a Telemedicine feature that allows secure and seamless video consultations with patients.For More Details, Kindly Visit:  https://www.75health.com/service/tele-health",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "telemedicine",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/service/tele-health"
+  },
+  {
+    "id": "75health-077",
+    "category": "features",
+    "title": "What happens if the system goes down",
+    "content": "75Health has a robust cloud infrastructure with backup servers to ensure minimal downtime. In case of any issues, our technical team works promptly to resolve them. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "cloud",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-079",
+    "category": "features",
+    "title": "How often is the system updated",
+    "content": "75Health is regularly updated with new features, security enhancements, and performance improvements. For More Details, Kindly Visit: https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "api",
+        "security",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0"
+  },
+  {
+    "id": "75health-082",
+    "category": "features",
+    "title": "Does 75Health offer two-factor authentication (2FA)",
+    "content": "No, two-factor authentication is not currently available. However, we prioritize security with robust access controls and encryption measures.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "security",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-083",
+    "category": "features",
+    "title": "How is data backed up and restored",
+    "content": "75Health performs automatic daily backups to ensure data security. If needed, you can request data restoration.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "security",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-085",
+    "category": "features",
+    "title": "Can I generate SOAP notes and clinical summaries",
+    "content": "Yes, you can create and manage SOAP notes and clinical summaries within 75Health. For More Details, Kindly Visit: https://blog.75health.com/what-are-soap-notes-in-ehr-and-why-do-they-matter/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/what-are-soap-notes-in-ehr-and-why-do-they-matter/"
+  },
+  {
+    "id": "75health-089",
+    "category": "features",
+    "title": "How long does it take to set up a new account on 75Health",
+    "content": "Setting up a new account typically takes just a few minutes through our user-friendly signup process. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-098",
+    "category": "features",
+    "title": "Can I access 75Health through multiple devices at the same time",
+    "content": "Yes, users can log in from multiple devices concurrently without disruption. For More Details, Kindly Visit: https://75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://75health.com/"
+  },
+  {
+    "id": "75health-101",
+    "category": "features",
+    "title": "Can I add clinical photos directly during consultations",
+    "content": "Yes, image uploads can be done in real-time during patient encounters. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "upload",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-107",
+    "category": "features",
+    "title": "Can I automatically generate referral letters for specialists",
+    "content": "Yes, referral letters can be generated using patient data with pre-defined templates. For More Details, Kindly Visit:  https://www.75health.com/referal/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "75health",
+        "template"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/referal/"
+  },
+  {
+    "id": "75health-109",
+    "category": "features",
+    "title": "Does the system allow for electronic consent forms",
+    "content": "Yes, electronic consent documentation and signature capture are supported. For More Details, Kindly Visit: https://75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "document",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://75health.com/"
+  },
+  {
+    "id": "75health-112",
+    "category": "features",
+    "title": "Is there a feature for internal staff communication or messaging",
+    "content": "Yes, internal messaging and task assignment features are available for staff. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-121",
+    "category": "features",
+    "title": "Is there an option to capture family medical history",
+    "content": "Yes, family medical history fields are available in the patient chart.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "chart"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-122",
+    "category": "features",
+    "title": "Can I set up health campaigns (e.g., flu shots, check-ups) within the system",
+    "content": "Yes, campaigns can be managed with bulk messaging and scheduling features. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-126",
+    "category": "features",
+    "title": "Are updates automatic or do they require manual installation",
+    "content": "Updates are deployed automatically via the cloud with no user action needed.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "cloud",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-127",
+    "category": "features",
+    "title": "Can I create departmental access (like nursing, administration, doctors)",
+    "content": "Yes, role-based access control allows department-wise feature restrictions. For More Details, Kindly Visit: https://blog.75health.com/75health-ehr-user-roles-privileges/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/75health-ehr-user-roles-privileges/"
+  },
+  {
+    "id": "75health-135",
+    "category": "features",
+    "title": "Does 75Health offer any offline backup options",
+    "content": "While it's a cloud system, periodic data exports can be downloaded for local backup. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "cloud",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-137",
+    "category": "features",
+    "title": "explain the main functionality of 75health",
+    "content": "75Health is a cloud-based healthcare information technology system providing electronic medical records (EMR), electronic health records (EHR), personal health record software, and medical practice management. It automates healthcare functions such as scheduling, e-prescription, e-billing, and patient management to enhance care quality and increase operational efficiency. It supports multi-device access, decision support for clinicians, and HIPAA-compliant secure data exchange, enabling accurate documentation, seamless collaboration, and improved patient outcomes. For More Details, Kindly Visit: https://blog.75health.com/75health-features-and-benefits/",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "cloud",
+        "hipaa",
+        "patient",
+        "record",
+        "support",
+        "document",
+        "ehr",
+        "prescription"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/75health-features-and-benefits/"
+  },
+  {
+    "id": "75health-139",
+    "category": "features",
+    "title": "explain the enterprise feature",
+    "content": "The Enterprise plan provides advanced customization and features tailored for large organizations. Clicking \"click here\" in the enterprise feature section on the website navigates users to the collaboration page for more detailed enterprise solutions. Premium Plus Feature on Pricing Page: The Premium-Plus feature is listed as a paid plan option with exclusive features for US-based users but may not always be detailed separately on the standard pricing page. It offers additional capabilities beyond the Premium plan such as advanced user management and integration options. For More Details, Kindly Visit: https://www.youtube.com/watch?v=LJ5LpbE5_6g",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "custom",
+        "plan",
+        "pricing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.youtube.com/watch?v=LJ5LpbE5_6g"
+  },
+  {
+    "id": "75health-140",
+    "category": "features",
+    "title": "who is CEO of 75health",
+    "content": "The Co-Founder and CEO of 75Health is Mr. Kumar Subramaniam, with nearly 30 years of industry experience. He guides the company’s vision and strategy. For More Details, Kindly Visit: https://www.75health.com/about",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/about"
+  },
+  {
+    "id": "75health-142",
+    "category": "features",
+    "title": "how can i deactivate my account",
+    "content": "Users can deactivate their accounts by following instructions in the settings. Cancelled users are removed from the billing cycle and lose access. Administrators can only deactivate accounts after all created user accounts are cancelled. Suspended users remain in the billing cycle but lose access temporarily. For More Details, Kindly Visit: https://help.75health.com/support/solutions/articles/66000082734-view-settings",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "75health",
+        "support",
+        "billing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://help.75health.com/support/solutions/articles/66000082734-view-settings"
+  },
+  {
+    "id": "75health-143",
+    "category": "features",
+    "title": "unable to login into the account",
+    "content": "For login issues, users should contact support via email (support@75health.com) or check subscription status. Login problems may be related to account suspension or cancellation. For More Details, Kindly Visit: https://www.75health.com/info/terms/",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/info/terms/"
+  },
+  {
+    "id": "75health-144",
+    "category": "features",
+    "title": "explain the key feature",
+    "content": "Key features include automated scheduling, patient portal, e-prescriptions, billing and invoicing, lab integration, decision support, secure data storage, telemedicine integration, customizable templates, reporting, and compliance tracking. The system supports HIPAA and other regulatory standards to ensure privacy and security. For More Details, Kindly Visit: https://softwarefinder.com/emr-software/75health",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "template",
+        "hipaa",
+        "patient",
+        "support",
+        "security",
+        "prescription",
+        "custom"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://softwarefinder.com/emr-software/75health"
+  },
+  {
+    "id": "75health-146",
+    "category": "features",
+    "title": "explain the premium plus feature",
+    "content": "The Premium Plus package provides enhanced features such as unlimited patients, extended support, advanced integrations, and exclusive features for US markets. It is positioned between the Premium and Enterprise plans in offerings. For More Details, Kindly Visit: https://www.youtube.com/watch?v=LJ5LpbE5_6g&t=1s what are the 75health services 75Health offers services including electronic health and medical records, practice management, appointment scheduling, billing, e-prescribing, telemedicine, lab results integration, patient engagement, and consulting services. For More Details, Kindly Visit: https://www.75health.com/service",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "plan",
+        "patient",
+        "appointment",
+        "support",
+        "unlimited",
+        "billing",
+        "telemedicine"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.youtube.com/watch?v=LJ5LpbE5_6g&t=1s"
+  },
+  {
+    "id": "75health-148",
+    "category": "features",
+    "title": "explain the terms of service",
+    "content": "Users agree to 75Health’s Terms of Service by accessing the platform. The terms cover user rights, subscription management, account termination, data privacy, intellectual property, and compliance with laws such as HIPAA. The full terms are available on their website. For More Details, Kindly Visit: https://www.75health.com/info/terms/",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "hipaa",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/info/terms/"
+  },
+  {
+    "id": "75health-152",
+    "category": "features",
+    "title": "can i find a doctor or clinic via your website",
+    "content": "The website supports healthcare providers but does not explicitly detail a public directory for patients to find doctors or clinics",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "support"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-153",
+    "category": "features",
+    "title": "how can i partnership with 75health",
+    "content": "Information on partnerships can be sought by contacting 75Health directly via our support mail id, support@75health.com For More Details, Kindly Visit: https://www.75health.com/collaborator",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/collaborator"
+  },
+  {
+    "id": "75health-154",
+    "category": "features",
+    "title": "do u have tutorial for the 75health",
+    "content": "Tutorials and help articles are available through the 75Health help portal and support pages and you can visit our youtube channel: youtube.com/@75Health-com",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-156",
+    "category": "features",
+    "title": "when was the 75health has been found",
+    "content": "The company was founded by Mr. Kumar Subramaniam, @ the year of 2014. For More Details, Kindly Visit:  https://www.75health.com/about",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/about"
+  },
+  {
+    "id": "75health-158",
+    "category": "features",
+    "title": "What consulting services does 75Health provide",
+    "content": "They provide consulting on healthcare IT integration and practice management but explicit consulting service details are limited.",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-161",
+    "category": "features",
+    "title": "what are the job opening currently available in 75health",
+    "content": "Shape your future in a collaborative workplace For More Details, Kindly Visit https://www.75health.com/career/careers",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/career/careers"
+  },
+  {
+    "id": "75health-063",
+    "category": "integration",
+    "title": "Can I integrate lab results with 75Health",
+    "content": "Yes, lab results can be uploaded and attached to patient records for easy access and reference. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "ehr",
+        "upload",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-104",
+    "category": "integration",
+    "title": "Can I integrate 75Health with existing hospital management software",
+    "content": "No, integration APIs are not available for connecting with other health systems.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "api",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-111",
+    "category": "integration",
+    "title": "Can 75Health be integrated with accounting software",
+    "content": "No, integrations with accounting tools cannot be done via APIs.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "api",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-120",
+    "category": "integration",
+    "title": "Does 75Health allow integration with external pharmacy systems",
+    "content": "Pharmacy integrations are supported via APIs or custom modules.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "api",
+        "support",
+        "custom",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-008",
+    "category": "patient_management",
+    "title": "Can we import data from other EHR or EMR to 75Health",
+    "content": "Yes, migrating to 75Health is seamless. You can easily import files using the import option in Profile CSV or CCD format. For More Details, Kindly Visit: https://www.75health.com/ehr-migration",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "file",
+        "emr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/ehr-migration"
+  },
+  {
+    "id": "75health-010",
+    "category": "patient_management",
+    "title": "Can patients access the platform",
+    "content": "Yes, once a patient is created, they can:\n\n-Book appointments (if enabled in settings).\n-View their health records (read-only access).\n-Access the calendar for appointments.\n-Use the messaging feature (as permitted).\n-Manage profile settings.\n\nAdditionally, through the patient portal, they can:\n\n-View quick personal info.\n-Track upcoming appointments and past visits.\n-Visualize health metrics.\n-Receive recent health insights.\n-Access invoices and billing details. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "appointment",
+        "ehr",
+        "file",
+        "billing",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-026",
+    "category": "patient_management",
+    "title": "Can I export patient records",
+    "content": "Yes, you can export patient records in CSV or CCD format for seamless data management. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "record",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-051",
+    "category": "patient_management",
+    "title": "Can I print patient ID cards from 75Health",
+    "content": "Yes, you can print a patient ID card directly from the platform. For More Details, Kindly Visit: \nhttps://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-059",
+    "category": "patient_management",
+    "title": "What makes 75Health different from other EHR systems",
+    "content": "75Health is a cloud-based, user-friendly, and cost-effective EHR platform designed for easy accessibility, secure patient data management, and seamless integration with healthcare workflows. https://www.75health.com/about",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "cloud",
+        "patient",
+        "workflow",
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/about"
+  },
+  {
+    "id": "75health-068",
+    "category": "patient_management",
+    "title": "Can I provide patient education materials through the platform",
+    "content": "Currently, patient education materials are not available within the platform. However, you can upload and share relevant documents with patients as needed.  For More Details, Kindly Visit: https://www.youtube.com/@75Health-com",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "upload",
+        "document",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.youtube.com/@75Health-com"
+  },
+  {
+    "id": "75health-076",
+    "category": "patient_management",
+    "title": "Can I add custom fields to patient records",
+    "content": "No, adding custom fields to patient records is not supported.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "custom",
+        "support",
+        "record"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-090",
+    "category": "patient_management",
+    "title": "Is there a limit to the number of patient records I can store",
+    "content": "No, there is no limit to the number of patient records—you can store unlimited data based on your plan.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "unlimited",
+        "ehr",
+        "plan",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-092",
+    "category": "patient_management",
+    "title": "Can I track patient history across multiple visits",
+    "content": "Absolutely, the platform provides a consolidated view of patient history across visits.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-099",
+    "category": "patient_management",
+    "title": "How does 75Health handle patient no-shows or cancellations",
+    "content": "Missed appointments can be marked and tracked, with automated notifications if needed. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "appointment",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-100",
+    "category": "patient_management",
+    "title": "Is there a feature to manage patient waitlists",
+    "content": "Yes, a waitlist feature helps manage overflow and prioritize appointments.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "appointment",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-103",
+    "category": "patient_management",
+    "title": "Are there tools for tracking patient treatment progress",
+    "content": "Yes, the system supports clinical notes, progress tracking, and charting. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "support",
+        "ehr",
+        "chart",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-113",
+    "category": "patient_management",
+    "title": "Can I set patient priority levels (urgent, normal, low)",
+    "content": "Currently, patient priority can be highlightwd by colours for easy workflow management. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "workflow",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-115",
+    "category": "patient_management",
+    "title": "Can I record lifestyle data such as smoking, alcohol, and exercise habits",
+    "content": "Yes, it can be added via custom fields. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "custom",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-123",
+    "category": "patient_management",
+    "title": "Can I filter patient lists based on chronic conditions or age group",
+    "content": "Yes, patient filters allow segmentation based on demographics and health status. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-125",
+    "category": "patient_management",
+    "title": "Can I create patient labels and print them from the system",
+    "content": "Yes, patient ID labels and wristbands can be generated and printed.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-133",
+    "category": "patient_management",
+    "title": "Is there a waiting room status indicator for patient queue management",
+    "content": "Yes, the platform supports live queue tracking and patient status indicators.  For More Details, Kindly Visit:https://blog.75health.com/queue-management-system-75health-ehr/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "support",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/queue-management-system-75health-ehr/"
+  },
+  {
+    "id": "75health-145",
+    "category": "patient_management",
+    "title": "what is the difference between legacy EHR and new EHR",
+    "content": "The new EHR system from 75Health is cloud-based, scalable, and integrated with advanced decision support, real-time access, and seamless billing integration. It improves accuracy, reduces paperwork, and supports structured data entry compared to legacy systems which often lack cloud access and interoperability. For More Details, Kindly Visit: https://blog.75health.com/75health-ehr-upgrade-smarter-ui-better-care/",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "cloud",
+        "support",
+        "ehr",
+        "billing",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/75health-ehr-upgrade-smarter-ui-better-care/"
+  },
+  {
+    "id": "75health-151",
+    "category": "patient_management",
+    "title": "do u provide patient intake services",
+    "content": "75Health provides patient intake features as part of its product suite for practice management, enabling patient data collection and management digitally. For More Details, Kindly Visit: https://blog.75health.com/in-patient-management-75health/",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/in-patient-management-75health/"
+  },
+  {
+    "id": "75health-042",
+    "category": "prescriptions",
+    "title": "Can I print prescriptions directly from 75Health",
+    "content": "Yes, prescriptions can be printed directly from the platform. For More Details, Kindly Visit: https://www.75health.com/service/e-prescription",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "prescription",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/service/e-prescription"
+  },
+  {
+    "id": "75health-001",
+    "category": "pricing_plans",
+    "title": "What is your pricing",
+    "content": "We offer a variety of plans tailored to meet different needs and pricing varies accordingly. For detailed information on our plans and pricing, For More Details, Kindly Visit:[https://www.75health.com/pricing].",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "75health",
+        "plan",
+        "pricing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/pricing"
+  },
+  {
+    "id": "75health-030",
+    "category": "pricing_plans",
+    "title": "Are there any hidden charges apart from the subscription cost",
+    "content": "No, there are no hidden charges. However, additional charges apply if you exceed the SMS or storage limit. These costs are minimal and based on usage.  For More Details, Kindly Visit: https://www.75health.com/pricing",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "sms",
+        "75health",
+        "pricing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/pricing"
+  },
+  {
+    "id": "75health-031",
+    "category": "pricing_plans",
+    "title": "Can I switch between plans anytime",
+    "content": "Yes, you can upgrade your plan anytime based on your requirements.For More Details, Kindly Visit:   https://www.75health.com/pricing",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "75health",
+        "plan",
+        "pricing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/pricing"
+  },
+  {
+    "id": "75health-032",
+    "category": "pricing_plans",
+    "title": "Do you offer any discounts for long-term subscriptions",
+    "content": "Yes, enjoy exclusive savings on annual subscriptions—get two months free when you subscribe for a year! For More Details, Kindly Visit: https://www.75health.com/pricing",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "75health",
+        "free trial",
+        "pricing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/pricing"
+  },
+  {
+    "id": "75health-034",
+    "category": "pricing_plans",
+    "title": "Do you offer a lifetime subscription",
+    "content": "No, 75Health provides flexible subscription options with both monthly and annual plans. For More Details, Kindly Visit:  https://www.75health.com/pricing",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "75health",
+        "plan",
+        "pricing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/pricing"
+  },
+  {
+    "id": "75health-035",
+    "category": "pricing_plans",
+    "title": "Can I get a refund if I cancel my subscription",
+    "content": "No, refunds are not available once a subscription is activated.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-036",
+    "category": "pricing_plans",
+    "title": "Can I pause my subscription",
+    "content": "No, pausing is not available. However, you can resubscribe anytime by covering the storage cost to retain your records during the gap period.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "record"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-056",
+    "category": "pricing_plans",
+    "title": "Can each user have a different subscription under one organization account",
+    "content": "No, all users within an organization belong to a single subscription plan.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "plan"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-138",
+    "category": "pricing_plans",
+    "title": "what are the plans available",
+    "content": "75Health offers four paid plans after a 14-day free trial: Basic, Premium, Premium-Plus, and Enterprise. Each plan varies in price and features. The Basic plan includes unlimited patients, medical records charting, appointment scheduling, patient portal, billing, support, and HIPAA security. Premium and Enterprise plans add advanced features and customization options. For More Details, Kindly Visit: https://www.youtube.com/watch?v=LJ5LpbE5_6g&t=1s",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "hipaa",
+        "patient",
+        "appointment",
+        "support",
+        "free trial",
+        "security",
+        "unlimited",
+        "custom"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.youtube.com/watch?v=LJ5LpbE5_6g&t=1s"
+  },
+  {
+    "id": "75health-160",
+    "category": "pricing_plans",
+    "title": "can i upgrade my plan",
+    "content": "Users can upgrade their plans anytime from Basic to Premium, Premium-Plus, or Enterprise via their account settings and payment options. For More Details, Kindly Visit: https://www.75health.com/pricing",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "75health",
+        "plan",
+        "pricing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/pricing"
+  },
+  {
+    "id": "75health-003",
+    "category": "reports_analytics",
+    "title": "What reports are available in 75Health",
+    "content": "We offer a comprehensive range of reports to support your practice management, including:\n\nAdmin Reports: Appointment Summary, Appointment Details, Visit Summary, Booked Appointments, Patient List, Rooms, and Beds.\n \nBilling Reports: Billing Summary, Patient Billing.\n\nPatient Reports: Clinical Details, Prescriptions, Test Orders, Vaccines, and Discharge Summaries. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "appointment",
+        "support",
+        "ehr",
+        "prescription",
+        "report",
+        "billing",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-047",
+    "category": "reports_analytics",
+    "title": "Can I add my hospital or clinic branding to reports",
+    "content": "Yes, branding options for reports are available exclusively in the Enterprise Plan. For More Details, Kindly Visit:  https://www.75health.com/pricing",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "75health",
+        "plan",
+        "report",
+        "pricing"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/pricing"
+  },
+  {
+    "id": "75health-073",
+    "category": "reports_analytics",
+    "title": "Do you provide financial reports and revenue analytics",
+    "content": "Yes, 75Health offers financial reports, including revenue tracking and billing analytics, to help you monitor your practice's financial performance. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "report",
+        "billing",
+        "analytics",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-074",
+    "category": "reports_analytics",
+    "title": "Can I create and save custom templates for prescriptions and reports",
+    "content": "No, only predefined templates are available.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "template",
+        "prescription",
+        "custom",
+        "report"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-075",
+    "category": "reports_analytics",
+    "title": "Can I customize the user dashboard",
+    "content": "Partially. While full customization is not available, you can rearrange elements using the drag-and-drop function. However, adding or removing card is not supported. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "dashboard",
+        "ehr",
+        "custom",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-078",
+    "category": "reports_analytics",
+    "title": "How do I report a technical issue",
+    "content": "You can report technical issues through the helpdesk or by contacting support via email or Whatsapp.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "report"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-094",
+    "category": "reports_analytics",
+    "title": "Is there a dashboard for tracking clinic performance",
+    "content": "Yes, customizable dashboards provide performance metrics and analytics for clinics.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "dashboard",
+        "ehr",
+        "custom",
+        "analytics",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-096",
+    "category": "reports_analytics",
+    "title": "Can I generate immunization reports for patients",
+    "content": "Yes, you can generate and print immunization reports for individual patients. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "report",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-097",
+    "category": "reports_analytics",
+    "title": "Does 75Health provide analytics on patient demographics",
+    "content": "Yes, demographic-based insights are available for population health management. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "analytics",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-116",
+    "category": "reports_analytics",
+    "title": "Can I generate annual health reports for patients",
+    "content": "Yes, comprehensive annual reports can be generated and exported. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "report",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-019",
+    "category": "security_compliance",
+    "title": "Is patient data secure on 75Health",
+    "content": "Yes, we adhere to region-specific compliance standards such as HIPAA, GDPR, and other security regulations. We implement encryption, access controls, and other safeguards to ensure the protection of patient data.For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "hipaa",
+        "patient",
+        "security",
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-070",
+    "category": "security_compliance",
+    "title": "Can I share patient records securely with external providers",
+    "content": "Yes, 75Health allows secure sharing of patient records with authorized healthcare professionals while maintaining data privacy and security. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "security",
+        "ehr",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-081",
+    "category": "security_compliance",
+    "title": "Is 75Health compliant with HIPAA and other global regulations",
+    "content": "Yes, 75Health adheres to HIPAA and other healthcare data protection regulations to ensure data security and compliance.  For More Details, Kindly Visit:  https://blog.75health.com/75health-committed-to-hipaa-compliance/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "hipaa",
+        "security",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/75health-committed-to-hipaa-compliance/"
+  },
+  {
+    "id": "75health-084",
+    "category": "security_compliance",
+    "title": "Can I set up audit logs for compliance tracking",
+    "content": "Yes, audit logs automatically track all user actions for compliance and security monitoring.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "security",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-095",
+    "category": "security_compliance",
+    "title": "How secure is data transmission between my device and your servers",
+    "content": "Data is transmitted over encrypted channels using industry-standard SSL/TLS protocols. For More Details, Kindly Visit:  https://www.75health.com/info/privacy",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/info/privacy"
+  },
+  {
+    "id": "75health-004",
+    "category": "support_services",
+    "title": "Do you support file upload and document upload",
+    "content": "Yes, we offer a dedicated module for file and document uploads, allowing you to securely manage patient records with ease.\n\nPhysical Examination Module: Upload X-rays, scans, and other image-related files in JPG, JPEG, and PNG formats (up to 20MB).\n \nDocuments/Attach File Module: Upload medical reports in TXT, DOC, DOCX, PDF, ZIP, GIF, JPG, JPEG, and PNG formats (up to 20MB) For More Details, Kindly Visit:https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "support",
+        "document",
+        "ehr",
+        "report",
+        "upload",
+        "file",
+        "record"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-005",
+    "category": "support_services",
+    "title": "Do you support inbuilt medical codes",
+    "content": "Yes, we support international medical coding standards, including ICD, SNOMED CT, and RX Norms. Additionally, you have the flexibility to create custom codes tailored to your specific needs. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "icd",
+        "support",
+        "ehr",
+        "custom",
+        "snomed",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-006",
+    "category": "support_services",
+    "title": "Do you support Branding",
+    "content": "Yes, we offer branding customization, available exclusively with our Enterprise Plan. This allows you to personalize the platform with your organization's logo, name, and communication templates—replacing 75Health branding with your own. For More Details, Kindly Visit: https://www.75health.com/collaborator",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "template",
+        "support",
+        "custom",
+        "plan",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/collaborator"
+  },
+  {
+    "id": "75health-007",
+    "category": "support_services",
+    "title": "Do you support Billing",
+    "content": "Yes, our platform supports billing functionality. You can generate bills seamlessly and access detailed billing reports for better financial management.  For More Details, Kindly Visit: https://www.75health.com/service/electronic-health-records",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "report",
+        "billing",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/service/electronic-health-records"
+  },
+  {
+    "id": "75health-013",
+    "category": "support_services",
+    "title": "Do you support specialty modules in your platform",
+    "content": "Yes, 75Health supports a wide range of specialty modules within the Health Records section, including:\n\n-Physiotherapy\n-ENT\n-Urology\n-Pulmonology\n-Pediatrics\n-Oncology\n-Gastroenterology\n-Neurology\n-Diabetes Management\n-Dermatology\n-Cardiology\n-Orthopedics\n-Gynecology\n-Ophthalmology\n-Dental\n\nThese specialty modules enhance and streamline medical record management across various healthcare fields.For More Details, Kindly Visit:  https://blog.75health.com/specialty-based-ehr-templates-streamline-your-practice/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "template",
+        "support",
+        "ehr",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/specialty-based-ehr-templates-streamline-your-practice/"
+  },
+  {
+    "id": "75health-017",
+    "category": "support_services",
+    "title": "Do you provide training or onboarding",
+    "content": "Yes, we provide training sessions, tutorials, and comprehensive help documentation to support a smooth onboarding experience. For More Details, Kindly Visit:https://help.75health.com/support/home",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "training",
+        "support",
+        "document",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://help.75health.com/support/home"
+  },
+  {
+    "id": "75health-021",
+    "category": "support_services",
+    "title": "Does 75Health support electronic prescriptions (E-Prescription)",
+    "content": "Yes, we offer an E-Prescription feature that allows doctors to send digital prescriptions securely. Our service is integrated with CHC Optum for seamless e-prescription management. For More Details, Kindly Visit: https://www.75health.com/service/tele-health",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "prescription",
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/service/tele-health"
+  },
+  {
+    "id": "75health-023",
+    "category": "support_services",
+    "title": "Do you offer multi-location support for hospitals",
+    "content": "Yes, 75Health supports multi-location clinics and hospitals, enabling centralized data management for seamless operations. For More Details, Kindly Visit: https://www.75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/"
+  },
+  {
+    "id": "75health-025",
+    "category": "support_services",
+    "title": "Do you support electronic signatures",
+    "content": "Yes, we support electronic signatures for prescriptions and other medical documents.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "prescription",
+        "support",
+        "document"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-029",
+    "category": "support_services",
+    "title": "What is 75Health, and how does it help healthcare professionals",
+    "content": "75Health is a cloud-based EHR system designed for doctors, clinics, and hospitals to efficiently manage patient records, appointments, billing, prescriptions, and reports—all in one platform. https://www.75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "cloud",
+        "patient",
+        "appointment",
+        "ehr",
+        "prescription",
+        "report",
+        "billing",
+        "record"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/"
+  },
+  {
+    "id": "75health-040",
+    "category": "support_services",
+    "title": "Do you offer customer support",
+    "content": "Yes, we offer helpdesk support via email, Whatsapp and chat for any assistance you need.For More Details, Kindly Visit:  https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "custom",
+        "api",
+        "support"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0"
+  },
+  {
+    "id": "75health-062",
+    "category": "support_services",
+    "title": "Does 75Health support voice-to-text functionality",
+    "content": "No, voice-to-text functionality is not currently available.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-072",
+    "category": "support_services",
+    "title": "Does 75Health support insurance claim processing",
+    "content": "No, direct integration with insurance claim systems is not supported.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "integration",
+        "claim",
+        "support",
+        "insurance",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-080",
+    "category": "support_services",
+    "title": "What kind of customer support is available (chat, phone, email)",
+    "content": "75Health provides support via email, phone call and Whatsapp. For More Details, Kindly Visit: https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "custom",
+        "api",
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0"
+  },
+  {
+    "id": "75health-093",
+    "category": "support_services",
+    "title": "Does 75Health support allergy and medication interaction alerts",
+    "content": "Yes, the system includes clinical decision support alerts for allergies and drug interactions.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health",
+        "support",
+        "medication"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-102",
+    "category": "support_services",
+    "title": "Does 75Health support multi-language options for patients or staff",
+    "content": "Currently, the platform supports English, with additional languages under consideration.  For More Details, Kindly Visit: https://75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://75health.com/"
+  },
+  {
+    "id": "75health-105",
+    "category": "support_services",
+    "title": "Is voice or video recording of consultations supported",
+    "content": "While video consultations are supported, audio/video recording features are not built-in due to privacy policies. For More Details, Kindly Visit: https://75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://75health.com/"
+  },
+  {
+    "id": "75health-118",
+    "category": "support_services",
+    "title": "Are there clinical decision support tools included in 75Health",
+    "content": "Yes, CDS tools like alerts, prompts, and medication guidelines are built-in.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "75health",
+        "support",
+        "medication"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-124",
+    "category": "support_services",
+    "title": "Does 75Health support customizable intake forms",
+    "content": "Yes, custom intake forms can be created and shared digitally. For More Details, Kindly Visit: https://blog.75health.com/custom-forms-making-documentation-work-for-you/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "custom",
+        "support",
+        "document",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://blog.75health.com/custom-forms-making-documentation-work-for-you/"
+  },
+  {
+    "id": "75health-131",
+    "category": "support_services",
+    "title": "Does 75Health offer ICD-11 coding support",
+    "content": "Yes, both ICD-10 and ICD-11 codes are supported in diagnosis entry. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "icd",
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-149",
+    "category": "support_services",
+    "title": "how can i contact support",
+    "content": "Support can be contacted via email at support@75health.com, and through their help portal. They offer various support channels including live support and ticket systems. For More Details, Kindly Mail @ support@75health.com & WhatsApp @ https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "api",
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0"
+  },
+  {
+    "id": "75health-155",
+    "category": "support_services",
+    "title": "give me your support mail ID",
+    "content": "The support email is support@75health.com. what are the case studies that you have Real Results, Real Impacts.Discover how challenges were addressed and transformed into meaningful outcomes and how we're paving the way for future advancements in healthcare. For More Details, Kindly Visit: https://www.75health.com/resources/case-studies",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/info/contact-us"
+  },
+  {
+    "id": "75health-159",
+    "category": "support_services",
+    "title": "How does 75Health support clients",
+    "content": "Support includes phone, live chat, ticketing, support mail and WhatsApp options to help clients use the software effectively. For More Details, Kindly Mail @ support@75health.com & WhatsApp @ https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "api",
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://api.whatsapp.com/send/?phone=919566674451&text&type=phone_number&app_absent=0"
+  },
+  {
+    "id": "75health-027",
+    "category": "technical_specs",
+    "title": "Is there a mobile app for 75Health",
+    "content": "75Health is fully compatible with mobile browsers, allowing access from any device. However, we do not have a dedicated mobile app.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "mobile",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-057",
+    "category": "technical_specs",
+    "title": "What are the system requirements for using 75health",
+    "content": "For Desktop/Laptop:\n\nOperating System: Windows, macOS, Ubuntu (11.0 & above)\nBrowser: Chrome, Edge, Firefox, Safari\nResolution: Minimum 1280x832\nInternet: 4G (minimum), Wi-Fi, Wired Ethernet\nRAM Configuration: Minimum 4.0 GB\n\nFor Mobile/Tablet:\n\nOperating System: Android, iOS & iPadOS (13.4 & above)\nBrowser: Chrome, Edge, Firefox, Safari\nResolution: Minimum 360x640 (Mobile), 768x1024 (Tablet)\nInternet: 4G (minimum), Wi-Fi, Cellular Data\nRAM Configuration: Minimum 4.0 GB\n\n For More Details, Kindly Visit: https://www.75health.com/resources/system-requirements",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "mobile",
+        "tablet",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/resources/system-requirements"
+  },
+  {
+    "id": "75health-087",
+    "category": "technical_specs",
+    "title": "Can I access 75Health on both Windows and Mac operating systems",
+    "content": "Yes, 75Health is cloud-based and accessible through any browser on both Windows and Mac. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "cloud",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-088",
+    "category": "technical_specs",
+    "title": "Is 75Health compatible with tablets and iPads",
+    "content": "Yes, 75Health works seamlessly on tablets and iPads using modern web browsers. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "tablet",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-114",
+    "category": "technical_specs",
+    "title": "Does 75Health offer a kiosk mode for patient self-check-in",
+    "content": "Kiosk mode is under development and may be available in future releases.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-147",
+    "category": "technical_specs",
+    "title": "give the system requirement",
+    "content": "75Health is cloud-based and accessible via web browsers on multiple devices, supporting Windows, Mac, Android, and iOS platforms. No special hardware or software installs are required beyond internet access and a browser. For More Details, Kindly Visit: https://www.75health.com/resources/system-requirements",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "cloud",
+        "support",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/resources/system-requirements"
+  },
+  {
+    "id": "75health-020",
+    "category": "workflow_management",
+    "title": "Can I set up automated appointment reminders",
+    "content": "Yes, you can set up automated SMS and email reminders to minimize no-shows and enhance appointment adherence. https://www.75health.com/service/patient-intake",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "sms",
+        "reminder",
+        "appointment",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/service/patient-intake"
+  },
+  {
+    "id": "75health-024",
+    "category": "workflow_management",
+    "title": "Can I manage staff and doctor schedules",
+    "content": "Yes, you can efficiently manage doctor availability and appointments within the platform. However, staff scheduling is not supported.",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "appointment",
+        "schedule"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-033",
+    "category": "workflow_management",
+    "title": "Can patients book their own appointments",
+    "content": "Yes, if the doctor enables this option in their settings, patients can conveniently book appointments through their patient portal login. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "appointment",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-049",
+    "category": "workflow_management",
+    "title": "Does 75Health support different time zones for scheduling",
+    "content": "Yes, 75Health supports scheduling appointments and managing records across different time zones, making it convenient for global healthcare providers. For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "appointment",
+        "ehr",
+        "record",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-067",
+    "category": "workflow_management",
+    "title": "Does 75Health support automated follow-up reminders",
+    "content": "Yes, automated reminders can be set up for patient follow-ups and appointment recalls. For More Details, Kindly Visit: For More Details, Kindly Visit:  https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 1",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "reminder",
+        "support",
+        "appointment",
+        "ehr",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-091",
+    "category": "workflow_management",
+    "title": "Can I schedule recurring appointments for patients",
+    "content": "Yes, recurring appointment scheduling is supported for regular follow-ups or chronic care.  For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "support",
+        "appointment",
+        "ehr",
+        "schedule",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-108",
+    "category": "workflow_management",
+    "title": "Is it possible to send personalized birthday wishes or health reminders to pa...",
+    "content": "Yes, you can schedule and automate personalized messages for patient engagement. For More Details, Kindly Visit: https://75health.com/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "reminder",
+        "schedule",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://75health.com/"
+  },
+  {
+    "id": "75health-110",
+    "category": "workflow_management",
+    "title": "Can I customize appointment durations based on consultation type",
+    "content": "Yes, you can define custom time slots for different appointment types. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "custom",
+        "appointment",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-117",
+    "category": "workflow_management",
+    "title": "Does 75Health support scheduling home visits or telehealth sessions",
+    "content": "Yes, both home visit tracking and telemedicine appointment scheduling are supported.  For More Details, Kindly Visit: https://www.75health.com/service/tele-health",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "support",
+        "appointment",
+        "telemedicine",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com/service/tele-health"
+  },
+  {
+    "id": "75health-119",
+    "category": "workflow_management",
+    "title": "Can I track vaccination schedules and reminders",
+    "content": "Yes, vaccination tracking and reminder setup are available within patient profiles. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "reminder",
+        "ehr",
+        "file",
+        "schedule",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-129",
+    "category": "workflow_management",
+    "title": "Can I export patient appointment history in bulk",
+    "content": "Yes, appointment history can be exported in spreadsheet or PDF formats. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "appointment",
+        "patient",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-132",
+    "category": "workflow_management",
+    "title": "Can I create reminders for periodic follow-up checkups",
+    "content": "Yes, follow-up reminders can be auto-generated based on treatment plans. For More Details, Kindly Visit: https://ehr.75health.com/#/signup/",
+    "metadata": {
+      "source": "75Health FAQ - Sheet 2",
+      "last_updated": "2025",
+      "keywords": [
+        "ehr",
+        "reminder",
+        "plan",
+        "75health"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://ehr.75health.com/#/signup/"
+  },
+  {
+    "id": "75health-150",
+    "category": "workflow_management",
+    "title": "can i book an appointment from the website without login into the account",
+    "content": "Typically, booking appointments requires login for patient verification and record linkage. However, some basic appointment booking integrations may allow scheduling without login, but this is not explicitly detailed",
+    "metadata": {
+      "source": "75Health FAQ - Additional FAQ",
+      "last_updated": "2025",
+      "keywords": [
+        "patient",
+        "appointment",
+        "record",
+        "integration"
+      ],
+      "sales_relevance": "high"
+    },
+    "related_link": "https://www.75health.com"
+  },
+  {
+    "id": "75health-162",
+    "category": "company_info",
+    "title": "what social media platforms do you have",
+    "content": "We maintain an active presence on several social media platforms including YouTube, Instagram, and Facebook. Our YouTube channel features tutorials, product demonstrations, and helpful videos about 75Health.",
+    "metadata": {
+      "source": "75Health Company Information",
+      "last_updated": "2025",
+      "keywords": [
+        "social media",
+        "youtube",
+        "instagram",
+        "facebook",
+        "platforms",
+        "channels"
+      ]
+    },
+    "related_link": "https://www.youtube.com/@75Health-com"
+  },
+  {
+    "id": "75health-163",
+    "category": "company_info",
+    "title": "what is 75health office location",
+    "content": "We have two office locations: India Office - Olympia Pinnacle Bld., No.67/4, OMR, Thoraipakkam, Chennai - 600097, Tamil Nadu. Phone: +91 95666 74451. USA Office - 77 Stonebrae Rd, Hayward, California 94542-7934. Phone: +1-415-877-3032. For support, email us at support@75health.com",
+    "metadata": {
+      "source": "75Health Company Information",
+      "last_updated": "2025",
+      "keywords": [
+        "office",
+        "location",
+        "address",
+        "Chennai",
+        "India",
+        "USA",
+        "Hayward",
+        "California"
+      ]
+    },
+    "related_link": "https://www.75health.com/info/contact-us"
+  },
+  {
+    "id": "75health-164",
+    "category": "features",
+    "title": "does 75health have separate PHR app or personal health record application",
+    "content": "75Health does not have a separate PHR (Personal Health Record) application. However, we provide a dedicated patient login portal where patients can securely access and view their personal health metrics, medical history, lab results, and other health information. Patients receive separate login credentials to access their personal health data through our secure patient portal, which is integrated within the main 75Health platform. This allows patients to view their metrics and health information independently while maintaining HIPAA compliance and data security.",
+    "metadata": {
+      "source": "75Health Features - Patient Portal",
+      "last_updated": "2025",
+      "keywords": [
+        "PHR",
+        "personal health record",
+        "patient login",
+        "patient portal",
+        "health metrics",
+        "medical history",
+        "lab results",
+        "secure access",
+        "HIPAA"
+      ]
+    },
+    "related_link": "https://www.75health.com/patient-portal"
+  },
+  {
+    "id": "75health-165",
+    "title": "75Health Pricing Information",
+    "category": "pricing_plans",
+    "content": "Pricing may vary based on plans and specific requirements. We offer flexible pricing options designed to meet the needs of different healthcare practices and organizations. To view our current pricing plans and find the option that best fits your requirements, please visit our pricing page at: https://www.75health.com/pricing\n\nOur team can also provide personalized quotes based on your specific needs. Feel free to contact us for more detailed pricing information.",
+    "metadata": {
+      "source": "75health_pricing",
+      "last_updated": "2025",
+      "keywords": ["pricing", "plans", "cost", "website", "link"]
+    },
+    "related_link": "https://www.75health.com/pricing"
+  }
+]
