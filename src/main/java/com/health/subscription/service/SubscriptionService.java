@@ -104,6 +104,10 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class SubscriptionService {
 
+    /** DEV ONLY: skip Stripe during registration (no Stripe keys available). Default off. */
+    @org.springframework.beans.factory.annotation.Value("${app.dev.bypass-registration:false}")
+    private boolean bypassRegistration;
+
     private final UsaUserTokenRepository userTokenRepository;
     private final SubscriptionPlanNewRepository subscriptionPlanNewRepository;
     private final SubscriptionPlanRepository subscriptionPlanRepository;
@@ -159,6 +163,49 @@ public class SubscriptionService {
             userToken.setPartyId(requestDto.getPartyId());
             userToken.setTokenData(requestDto.getPartyId());
             userTokenRepository.save(userToken);
+
+            if (bypassRegistration) {
+                // DEV BYPASS: create a local trial subscription record without calling Stripe.
+                long nowSec = System.currentTimeMillis() / 1000L;
+                long farFuture = nowSec + (10L * 365 * 24 * 60 * 60); // keeps sign-in from ever calling Stripe
+                String fakeCustomerId = "dev_cus_" + requestDto.getPartyId();
+                String fakeSubId = "dev_sub_" + requestDto.getPartyId();
+                log.warn("DEV BYPASS: skipping Stripe for partyId {}", requestDto.getPartyId());
+
+                Party devParty = partyRepository.findById(requestDto.getPartyId()).orElse(new Party());
+                devParty.setPartyId(requestDto.getPartyId());
+                partyRepository.save(devParty);
+
+                PartySubscriptionPlan devPlan = new PartySubscriptionPlan();
+                devPlan.setPartySubscriptionPlanId(commonService.getNextSequenceValue("PARTY_SUBSCRIPTION_PLAN_ID"));
+                devPlan.setPartyId(requestDto.getPartyId());
+                devPlan.setSubscriptionPlanId(planId);
+                devPlan.setUsaUserCustomerId(fakeCustomerId);
+                devPlan.setPaymentSubscriptionId(fakeSubId);
+                devPlan.setNewUser("1");
+                devPlan.setCreatedDate(nowSec);
+                devPlan.setFromDate(farFuture);
+                devPlan.setCurrentCycleEnd(farFuture);
+                devPlan.setSubscriptionStatus("trialing");
+                devPlan.setUsaUserCardId("");
+                devPlan.setSubscriptionBilling("charge_automatically");
+                devPlan.setSubscriptionData("subscription");
+                devPlan.setPrivilegedUser("N");
+                partySubscriptionPlanRepository.save(devPlan);
+
+                PartyFeaturePrice devFeature = new PartyFeaturePrice();
+                PartyFeaturePriceIdCK devKey = new PartyFeaturePriceIdCK();
+                devKey.setPartyIdFrom(requestDto.getPartyId());
+                devKey.setPartyIdTo(requestDto.getPartyId());
+                devKey.setFeatureId("ENTERPRISE_MONTHLY");
+                devKey.setCountryGeoId(countryIsoCode);
+                devFeature.setId(devKey);
+                devFeature.setFeatureService("ENTERPRISE");
+                devFeature.setFeatureStatus("ENABLED");
+                partyFeaturePriceRepository.save(devFeature);
+
+                return new SubscriptionResponseDto(true, fakeCustomerId, fakeSubId, null);
+            }
 
             CustomerCreateParams.Builder customerParams = CustomerCreateParams.builder()
                     .setEmail(requestDto.getUserLoginId())

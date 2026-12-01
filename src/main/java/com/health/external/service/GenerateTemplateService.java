@@ -56,6 +56,10 @@ public class GenerateTemplateService {
 	@Value("${spring.profiles.active}")
     private String activeProfile;
 
+	/** DEV ONLY: skip registration emails (no mail provider). Default off. */
+	@Value("${app.dev.bypass-registration:false}")
+	private boolean bypassRegistration;
+
     private String BACKEND_BASE_URL;
     private String FRONTEND_BASE_URL;
 
@@ -101,6 +105,11 @@ public class GenerateTemplateService {
 		    
 		   //save Expired Time
 		    saveExpiredEmail(mailDetailsDTO);
+		    if (bypassRegistration) {
+		        // DEV BYPASS: no mail provider; print the set-password link instead of emailing it.
+		        log.warn("DEV BYPASS: account activation link for {} -> {}", mailDetailsDTO.getToEmail(), activationUrl);
+		        return true;
+		    }
 		    // Common static assets
 		    addStaticImagePaths(model, mailDetailsDTO.getPartyIdFrom());
 		    if ("prod".equalsIgnoreCase(activeProfile)) {

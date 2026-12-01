@@ -91,7 +91,12 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@lombok.extern.slf4j.Slf4j
 public class HomeService {
+
+	/** DEV ONLY: accept any signup OTP (no SMS provider). Default off. */
+	@org.springframework.beans.factory.annotation.Value("${app.dev.bypass-registration:false}")
+	private boolean bypassRegistration;
 
 	private final UserValidationService userValidationService;
     private final GeoService geoService;
@@ -796,14 +801,19 @@ public class HomeService {
 
 	    LocalDateTime now = LocalDateTime.now();
 
-	    // Validate OTP
-	    if (Utils.isEmpty(userLogin.getOtpCode()) || !userLogin.getOtpCode().equals(otp.getOtp())) {
-	        throw new GlobalException(ResponseMessage.OTP_INVALID);
-	    }
+	    if (bypassRegistration) {
+	        // DEV BYPASS: no SMS provider available, accept any OTP.
+	        log.warn("DEV BYPASS: skipping OTP validation for {}", otp.getUserLoginId());
+	    } else {
+	        // Validate OTP
+	        if (Utils.isEmpty(userLogin.getOtpCode()) || !userLogin.getOtpCode().equals(otp.getOtp())) {
+	            throw new GlobalException(ResponseMessage.OTP_INVALID);
+	        }
 
-	    // Check expiration
-	    if (Utils.isEmpty(userLogin.getOtpExpiresAt()) || userLogin.getOtpExpiresAt().isBefore(now)) {
-	        throw new GlobalException(ResponseMessage.OTP_EXPIRED);
+	        // Check expiration
+	        if (Utils.isEmpty(userLogin.getOtpExpiresAt()) || userLogin.getOtpExpiresAt().isBefore(now)) {
+	            throw new GlobalException(ResponseMessage.OTP_EXPIRED);
+	        }
 	    }
 
 	    // Mark as verified
